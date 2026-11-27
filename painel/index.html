@@ -83,27 +83,33 @@ RemYou.mount({
       <div class="deskhead"><strong>Aprovar</strong><span>Pendências de cadastro</span></div>
       <div class="deskmain">
         <p class="kicker">Quem está esperando a conferência do conselho. O botão Aprovar abre a conferência com todos os dados.</p>
+        <div class="tools">
+          <label class="field"><span>Buscar</span><input placeholder="Nome, conselho ou estado" aria-label="Buscar pendência"></label>
+          <button class="secondary" type="button" data-go="arquivo">Exportar Excel</button>
+          <button class="secondary" type="button" data-go="arquivo">Exportar PDF</button>
+        </div>
         <h2 class="sec">Aguardando conferência · 1</h2>
-        <div class="item tap rowline" data-go="aprovacao" aria-label="Aprovar o cadastro de Marina Alves">
-          <div class="grow2">
-            <h3>Marina Alves</h3>
-            <p>Médica · CRM-SP · comprovante de regularidade enviado</p>
-          </div>
-          <span class="badge wait">Aguardando</span>
-          <button class="primary inline" type="button" data-go="aprovacao">Aprovar</button>
+        <div class="table-card">
+          <table class="grid">
+            <thead><tr><th>Nome</th><th>Tipo</th><th>Conselho</th><th>Situação</th><th>Ação</th></tr></thead>
+            <tbody>
+              <tr data-go="aprovacao" aria-label="Aprovar o cadastro de Marina Alves">
+                <td>Marina Alves</td><td>Médica</td><td>CRM 54321 · SP</td><td><span class="badge wait">Aguardando</span></td>
+                <td><button class="primary inline" type="button" data-go="aprovacao">Aprovar</button></td>
+              </tr>
+            </tbody>
+          </table>
         </div>
         <h2 class="sec">Já conferidos</h2>
-        <div class="item tap rowline" data-go="aprovacao" aria-label="Abrir o cadastro de Helena Costa">
-          <div class="grow2"><h3>Helena Costa</h3><p>Nutricionista · CRN 33210 · SP</p></div>
-          <span class="badge ok">Liberada</span>
-        </div>
-        <div class="item tap rowline" data-go="aprovacao" aria-label="Abrir o cadastro de Paulo Neri">
-          <div class="grow2"><h3>Paulo Neri</h3><p>Psicólogo · CRP 7781 · RJ</p></div>
-          <span class="badge ok">Liberado</span>
-        </div>
-        <div class="item tap rowline" data-go="aprovacao" aria-label="Abrir o cadastro de Renata Mendes">
-          <div class="grow2"><h3>Renata Mendes</h3><p>Veterinária · CRMV 22109 · SP</p></div>
-          <span class="badge ok">Liberada</span>
+        <div class="table-card">
+          <table class="grid">
+            <thead><tr><th>Nome</th><th>Tipo</th><th>Conselho</th><th>Situação</th></tr></thead>
+            <tbody>
+              <tr data-go="aprovacao" aria-label="Abrir o cadastro de Helena Costa"><td>Helena Costa</td><td>Nutricionista</td><td>CRN 33210 · SP</td><td><span class="badge ok">Liberada</span></td></tr>
+              <tr data-go="aprovacao" aria-label="Abrir o cadastro de Paulo Neri"><td>Paulo Neri</td><td>Psicólogo</td><td>CRP 7781 · RJ</td><td><span class="badge ok">Liberado</span></td></tr>
+              <tr data-go="aprovacao" aria-label="Abrir o cadastro de Renata Mendes"><td>Renata Mendes</td><td>Veterinária</td><td>CRMV 22109 · SP</td><td><span class="badge ok">Liberada</span></td></tr>
+            </tbody>
+          </table>
         </div>
         <p class="kicker">Os que já foram liberados também abrem a conferência, para lembrar como funciona.</p>
       </div>` },
@@ -160,23 +166,18 @@ RemYou.mount({
           <button type="button" data-press>Conselho</button>
           <button type="button" data-press>Estado</button>
         </div>
-        <div class="item tap rowline" data-go="pendencias" aria-label="Abrir o cadastro de Marina Alves">
-          <div class="grow2"><h3>Marina Alves</h3><p>Médica · CRM 54321 · SP</p></div>
-          <span class="badge wait">Aguardando</span>
+        <div class="table-card">
+          <table class="grid">
+            <thead><tr><th>Nome</th><th>Tipo</th><th>Conselho</th><th>Estado</th><th>Situação</th></tr></thead>
+            <tbody>
+              <tr data-go="pendencias" aria-label="Abrir o cadastro de Marina Alves"><td>Marina Alves</td><td>Médica</td><td>CRM 54321</td><td>SP</td><td><span class="badge wait">Aguardando</span></td></tr>
+              <tr data-go="aprovacao" aria-label="Abrir o cadastro de Helena Costa"><td>Helena Costa</td><td>Nutricionista</td><td>CRN 33210</td><td>SP</td><td><span class="badge ok">Liberada</span></td></tr>
+              <tr data-go="aprovacao" aria-label="Abrir o cadastro de Paulo Neri"><td>Paulo Neri</td><td>Psicólogo</td><td>CRP 7781</td><td>RJ</td><td><span class="badge ok">Liberado</span></td></tr>
+              <tr data-go="aprovacao" aria-label="Abrir o cadastro de Renata Mendes"><td>Renata Mendes</td><td>Veterinária</td><td>CRMV 22109</td><td>SP</td><td><span class="badge ok">Liberada</span></td></tr>
+            </tbody>
+          </table>
         </div>
-        <div class="item tap rowline" data-go="aprovacao" aria-label="Abrir o cadastro de Helena Costa">
-          <div class="grow2"><h3>Helena Costa</h3><p>Nutricionista · CRN 33210 · SP</p></div>
-          <span class="badge ok">Liberada</span>
-        </div>
-        <div class="item tap rowline" data-go="aprovacao" aria-label="Abrir o cadastro de Paulo Neri">
-          <div class="grow2"><h3>Paulo Neri</h3><p>Psicólogo · CRP 7781 · RJ</p></div>
-          <span class="badge ok">Liberado</span>
-        </div>
-        <div class="item tap rowline" data-go="aprovacao" aria-label="Abrir o cadastro de Renata Mendes">
-          <div class="grow2"><h3>Renata Mendes</h3><p>Veterinária · CRMV 22109 · SP</p></div>
-          <span class="badge ok">Liberada</span>
-        </div>
-        <p class="kicker">Toque no cartão para conferir o cadastro ou bloquear com motivo.</p>
+        <p class="kicker">Toque na linha para conferir o cadastro ou bloquear com motivo.</p>
       </div>` },
     { id: "pacientes", group: "Painel", title: "Pacientes", html: `
       <div class="deskhead"><strong>Pacientes</strong><span>Quem marca consulta</span></div>
@@ -191,15 +192,16 @@ RemYou.mount({
           <button type="button" data-press>Próxima consulta</button>
           <button type="button" data-press>Animais</button>
         </div>
-        <div class="item tap rowline" data-go="paciente" aria-label="Abrir o cadastro de Ana Lima">
-          <div class="grow2"><h3>Ana Lima</h3><p>ana@email.com · animais: Mel e Bidu</p></div>
-          <span class="badge soft">Hoje, 16:30</span>
+        <div class="table-card">
+          <table class="grid">
+            <thead><tr><th>Nome</th><th>E-mail</th><th>Animais</th><th>Próxima consulta</th></tr></thead>
+            <tbody>
+              <tr data-go="paciente" aria-label="Abrir o cadastro de Ana Lima"><td>Ana Lima</td><td>ana@email.com</td><td>Mel e Bidu</td><td><span class="badge soft">Hoje, 16:30</span></td></tr>
+              <tr data-go="paciente" aria-label="Abrir o cadastro de João Pires"><td>João Pires</td><td>joao@email.com</td><td>—</td><td><span class="badge soft">Amanhã, 9:00</span></td></tr>
+            </tbody>
+          </table>
         </div>
-        <div class="item tap rowline" data-go="paciente" aria-label="Abrir o cadastro de João Pires">
-          <div class="grow2"><h3>João Pires</h3><p>joao@email.com · sem animais</p></div>
-          <span class="badge soft">Amanhã, 9:00</span>
-        </div>
-        <p class="kicker">Toque no cartão para abrir o cadastro.</p>
+        <p class="kicker">Toque na linha para abrir o cadastro.</p>
       </div>` },
     { id: "paciente", nav: "pacientes", group: "Painel", title: "Cadastro do paciente", html: `
       <div class="deskhead"><strong>Ana Lima</strong><span>Cadastro do paciente</span></div>
@@ -221,10 +223,22 @@ RemYou.mount({
     { id: "especialidades", group: "Painel", title: "Especialidades", html: `
       <div class="deskhead"><strong>Especialidades</strong><span>O que aparece no cadastro do profissional</span></div>
       <div class="deskmain">
-        <div class="item"><h3>Clínica geral</h3><p>Visível no aplicativo</p></div>
-        <div class="item"><h3>Nutrição</h3><p>Visível no aplicativo</p></div>
-        <div class="item"><h3>Psicologia</h3><p>Visível no aplicativo</p></div>
-        <div class="item"><h3>Clínica veterinária</h3><p>Visível no aplicativo · para animais</p></div>
+        <div class="tools">
+          <label class="field"><span>Buscar</span><input placeholder="Buscar especialidade" aria-label="Buscar especialidade"></label>
+          <button class="secondary" type="button" data-go="arquivo">Exportar Excel</button>
+          <button class="secondary" type="button" data-go="arquivo">Exportar PDF</button>
+        </div>
+        <div class="table-card">
+          <table class="grid">
+            <thead><tr><th>Especialidade</th><th>Visibilidade</th></tr></thead>
+            <tbody>
+              <tr><td>Clínica geral</td><td>Visível no aplicativo</td></tr>
+              <tr><td>Nutrição</td><td>Visível no aplicativo</td></tr>
+              <tr><td>Psicologia</td><td>Visível no aplicativo</td></tr>
+              <tr><td>Clínica veterinária</td><td>Visível no aplicativo · para animais</td></tr>
+            </tbody>
+          </table>
+        </div>
         <label class="field" style="max-width:420px"><span>Nova especialidade</span><input placeholder="Nome da especialidade"></label>
         <div class="actions" style="max-width:280px">
           <button class="primary" type="button" data-go="especialidades" data-save="Guardando…" data-done="Exemplo guardado ✓">Guardar exemplo</button>
@@ -233,10 +247,22 @@ RemYou.mount({
     { id: "tipos", group: "Painel", title: "Tipos de profissional", html: `
       <div class="deskhead"><strong>Tipos</strong><span>O que o profissional escolhe ao se cadastrar</span></div>
       <div class="deskmain">
-        <div class="item"><h3>Médica</h3><p>Conselho: CRM</p></div>
-        <div class="item"><h3>Nutricionista</h3><p>Conselho: CRN</p></div>
-        <div class="item"><h3>Psicóloga</h3><p>Conselho: CRP</p></div>
-        <div class="item"><h3>Veterinária</h3><p>Conselho: CRMV</p></div>
+        <div class="tools">
+          <label class="field"><span>Buscar</span><input placeholder="Nome do tipo ou conselho" aria-label="Buscar tipo"></label>
+          <button class="secondary" type="button" data-go="arquivo">Exportar Excel</button>
+          <button class="secondary" type="button" data-go="arquivo">Exportar PDF</button>
+        </div>
+        <div class="table-card">
+          <table class="grid">
+            <thead><tr><th>Tipo</th><th>Conselho</th></tr></thead>
+            <tbody>
+              <tr><td>Médica</td><td>CRM</td></tr>
+              <tr><td>Nutricionista</td><td>CRN</td></tr>
+              <tr><td>Psicóloga</td><td>CRP</td></tr>
+              <tr><td>Veterinária</td><td>CRMV</td></tr>
+            </tbody>
+          </table>
+        </div>
         <label class="field" style="max-width:420px"><span>Novo tipo</span><input placeholder="Nome do tipo"></label>
         <div class="actions" style="max-width:280px">
           <button class="primary" type="button" data-go="tipos" data-save="Guardando…" data-done="Exemplo guardado ✓">Guardar exemplo</button>
@@ -256,24 +282,34 @@ RemYou.mount({
           <button class="secondary" type="button" data-go="arquivo">Exportar Excel</button>
           <button class="secondary" type="button" data-go="arquivo">Exportar PDF</button>
         </div>
-        <div class="item rowline">
-          <div class="grow2"><h3>Consulta · Ana Lima · Marina Alves</h3><p>Hoje · consulta de pessoa</p></div>
-          <span class="price pill">R$ 220</span>
+        <div class="table-card">
+          <table class="grid">
+            <thead><tr><th>Lançamento</th><th>Quando</th><th class="num">Valor</th></tr></thead>
+            <tbody>
+              <tr><td>Consulta · Ana Lima · Marina Alves</td><td>Hoje · consulta de pessoa</td><td class="num">R$ 220</td></tr>
+              <tr><td>Consulta pet · Mel · Renata Mendes</td><td>Amanhã · consulta de animal</td><td class="num">R$ 140</td></tr>
+              <tr><td>Assinatura · João Pires</td><td>Ontem · plano mensal</td><td class="num">R$ 39</td></tr>
+            </tbody>
+          </table>
         </div>
-        <div class="item rowline">
-          <div class="grow2"><h3>Consulta pet · Mel · Renata Mendes</h3><p>Amanhã · consulta de animal</p></div>
-          <span class="price pill">R$ 140</span>
-        </div>
-        <div class="item rowline">
-          <div class="grow2"><h3>Assinatura · João Pires</h3><p>Ontem · plano mensal</p></div>
-          <span class="price pill">R$ 39</span>
-        </div>
+        <p class="kicker">Valores de exemplo, sem cálculo real.</p>
       </div>` },
     { id: "suporte", group: "Painel", title: "Suporte", html: `
       <div class="deskhead"><strong>Suporte</strong><span>Pedidos que chegam dos aplicativos</span></div>
       <div class="deskmain">
-        <button class="searchbar" type="button" data-go="suporte" data-save="Filtrando…" data-done="Lista filtrada (exemplo)" aria-label="Buscar pedido de suporte" style="max-width:420px"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="m16 16 4 4"/></svg>Buscar pedido de suporte</button>
-        <div class="item"><h3>Ana Lima · hoje</h3><p>Não consigo achar o horário da losartana.</p></div>
+        <div class="tools">
+          <label class="field"><span>Buscar</span><input placeholder="Pessoa ou pedido" aria-label="Buscar pedido de suporte"></label>
+          <button class="secondary" type="button" data-go="arquivo">Exportar Excel</button>
+          <button class="secondary" type="button" data-go="arquivo">Exportar PDF</button>
+        </div>
+        <div class="table-card">
+          <table class="grid">
+            <thead><tr><th>Pessoa</th><th>Pedido</th><th>Recebido</th></tr></thead>
+            <tbody>
+              <tr data-go="suporte" aria-label="Abrir o pedido de Ana Lima"><td>Ana Lima</td><td>Não consigo achar o horário da losartana.</td><td><span class="badge soft">Hoje</span></td></tr>
+            </tbody>
+          </table>
+        </div>
         <label class="field" style="max-width:560px"><span>Resposta</span><textarea>O horário está em Remédios, no calendário das 08:00.</textarea></label>
         <div class="actions" style="max-width:280px">
           <button class="primary" type="button" data-go="inicio" data-save="Enviando…" data-done="Resposta enviada ✓">Enviar resposta de exemplo</button>
@@ -282,9 +318,20 @@ RemYou.mount({
     { id: "equipe", group: "Painel", title: "Equipe e acessos", html: `
       <div class="deskhead"><strong>Equipe</strong><span>Quem entra no painel e o que pode fazer</span></div>
       <div class="deskmain">
-        <button class="searchbar" type="button" data-go="equipe" data-save="Filtrando…" data-done="Filtro aplicado (exemplo)" aria-label="Buscar pessoa da equipe" style="max-width:420px"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="m16 16 4 4"/></svg>Buscar pessoa da equipe</button>
-        <div class="item"><h3>Clara Mendes</h3><p>equipe@remedyou.com · pode aprovar e bloquear</p></div>
-        <div class="item"><h3>Rui Santos</h3><p>rui@remedyou.com · só consulta listas</p></div>
+        <div class="tools">
+          <label class="field"><span>Buscar</span><input placeholder="Nome ou e-mail" aria-label="Buscar pessoa da equipe"></label>
+          <button class="secondary" type="button" data-go="arquivo">Exportar Excel</button>
+          <button class="secondary" type="button" data-go="arquivo">Exportar PDF</button>
+        </div>
+        <div class="table-card">
+          <table class="grid">
+            <thead><tr><th>Pessoa</th><th>E-mail</th><th>Pode fazer</th></tr></thead>
+            <tbody>
+              <tr><td>Clara Mendes</td><td>equipe@remedyou.com</td><td>Aprovar e bloquear</td></tr>
+              <tr><td>Rui Santos</td><td>rui@remedyou.com</td><td>Só consulta listas</td></tr>
+            </tbody>
+          </table>
+        </div>
         <h2 class="sec">Novo acesso</h2>
         <div class="split" style="max-width:640px">
           <label class="field"><span>Nome</span><input placeholder="Nome da pessoa"></label>
@@ -312,7 +359,7 @@ RemYou.mount({
               <tr><td>Especialidades</td><td><input type="checkbox" checked aria-label="Clara vê Especialidades"></td><td><input type="checkbox" checked aria-label="Rui vê Especialidades"></td><td><input type="checkbox" aria-label="Sandra vê Especialidades"></td></tr>
               <tr><td>Tipos</td><td><input type="checkbox" checked aria-label="Clara vê Tipos"></td><td><input type="checkbox" aria-label="Rui vê Tipos"></td><td><input type="checkbox" aria-label="Sandra vê Tipos"></td></tr>
               <tr><td>Financeiro</td><td><input type="checkbox" checked aria-label="Clara vê Financeiro"></td><td><input type="checkbox" aria-label="Rui vê Financeiro"></td><td><input type="checkbox" checked aria-label="Sandra vê Financeiro"></td></tr>
-              <tr><td>Suporte</td><td><input type="checkbox" checked aria-label="Clara vê Suporte"></td><td><input type="checkbox" checked aria-label="Rui vê Suporte"></td><td><input type="checkbox" aria-label="Sandra vê Suporte"></td></tr>
+              <tr><td>Suporte</td><td><input type="checkbox" checked aria-label="Clara vê Suporte"></td><td><input type="checkbox" aria-label="Rui vê Suporte"></td><td><input type="checkbox" checked aria-label="Sandra vê Suporte"></td></tr>
               <tr><td>Equipe</td><td><input type="checkbox" checked aria-label="Clara vê Equipe"></td><td><input type="checkbox" aria-label="Rui vê Equipe"></td><td><input type="checkbox" aria-label="Sandra vê Equipe"></td></tr>
               <tr><td>Permissões</td><td><input type="checkbox" checked aria-label="Clara vê Permissões"></td><td><input type="checkbox" aria-label="Rui vê Permissões"></td><td><input type="checkbox" aria-label="Sandra vê Permissões"></td></tr>
             </tbody>
