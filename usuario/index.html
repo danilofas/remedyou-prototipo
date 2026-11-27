@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>App do usuário — ReMedYou</title>
+<link rel="stylesheet" href="../css/app.css">
+</head>
+<body>
+<script src="../proto.js"></script>
+<script>
+RemYou.mount({
+  label: "App do usuário",
+  kind: "phone",
+  start: "login",
+  tabs: [
+    { id: "inicio", label: "Início", icon: "home" },
+    { id: "buscar", label: "Buscar", icon: "search" },
+    { id: "pets", label: "Animais", icon: "paw" },
+    { id: "historico", label: "Agenda", icon: "calendar" },
+    { id: "medicacoes", label: "Remédios", icon: "pill" },
+    { id: "perfil", label: "Perfil", icon: "user" }
+  ],
+  screens: [
+    { id: "login", gate: true, group: "Entrada", title: "Entrar", heading: "Entrar", tab: "perfil", html: `
+      <!--brand-->
+      <p class="kicker">Para marcar consulta, acompanhar remédio e falar com o profissional.</p>
+      <label class="field"><span>E-mail</span><input type="email" value="ana@email.com" autocomplete="username"></label>
+      <label class="field"><span>Senha</span><input type="password" value="········" autocomplete="current-password"></label>
+      <div class="actions">
+        <button class="primary" type="button" data-go="inicio" data-save="Entrando…" data-done="Bem-vinda, Ana ✓">Entrar no início</button>
+        <button class="secondary" type="button" data-go="cadastro">Criar cadastro</button>
+        <button class="quiet" type="button" data-go="senha">Esqueci a senha</button>
+      </div>` },
+    { id: "senha", gate: true, group: "Entrada", title: "Recuperar senha", heading: "Recuperar senha", tab: "perfil", html: `
+      <!--brand-->
+      <p class="kicker">Enviamos um link de exemplo para o e-mail informado. Nada é enviado de verdade neste protótipo.</p>
+      <label class="field"><span>E-mail</span><input type="email" value="ana@email.com"></label>
+      <div class="actions">
+        <button class="primary" type="button" data-go="login">Voltar para entrar</button>
+      </div>` },
+    { id: "cadastro", group: "Entrada", title: "Criar cadastro", heading: "Criar cadastro", back: "login", tab: "perfil", html: `
+      <p class="kicker">O cadastro é da pessoa que vai ser atendida.</p>
+      <label class="field"><span>Nome</span><input value="Ana Lima"></label>
+      <label class="field"><span>E-mail</span><input type="email" value="ana@email.com"></label>
+      <label class="field"><span>Senha</span><input type="password" value="········"></label>
+      <label class="field"><span>Idioma do aplicativo</span><select><option>Português</option><option>Inglês</option><option>Espanhol</option></select></label>
+      <div class="actions">
+        <button class="primary" type="button" data-go="inicio">Criar e ir para o início</button>
+      </div>` },
+    { id: "inicio", group: "Dia a dia", title: "Início", heading: "Olá, Ana", tab: "inicio", html: `
+      <button class="searchbar" type="button" data-go="buscar" aria-label="Buscar no ReMedYou"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="m16 16 4 4"/></svg>Buscar profissional, remédio ou animal</button>
+      <p class="summary">Próximo atendimento: <strong>hoje, 16:30</strong>, com Dra. Marina. Consulta clínica. <strong>R$ 220</strong>.</p>
+      <div class="chips" role="group" aria-label="Atalhos">
+        <button type="button" data-go="chat">Falar com a Marina</button>
+        <button type="button" data-go="plano">Plano da semana</button>
+      </div>
+      <div class="item doc-card tap" data-go="atendimento" aria-label="Abrir o atendimento de hoje">
+        <span class="avatar"><img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Foto da Dra. Marina Alves"></span>
+        <div class="who">
+          <div class="between"><h3>Consulta de hoje</h3><span class="price">R$ 220</span></div>
+          <p class="spec">Dra. Marina Alves · clínica geral · vídeo</p>
+          <p>Paciente: Ana Lima</p>
+        </div>
+      </div>
+      <h2 class="sec">Meus animais</h2>
+      <div class="item tap" data-go="pet" aria-label="Abrir a ficha da Mel">
+        <div class="between"><h3>Mel · cachorra</h3><span class="badge soft">4 anos</span></div>
+        <p>SRD · porte médio · vacinas em dia</p>
+      </div>
+      <div class="item tap" data-go="pets" aria-label="Ver meus animais">
+        <div class="between"><h3>Bidu · gato</h3><span class="badge soft">2 anos</span></div>
+        <p>Siamês · porte pequeno</p>
+      </div>
+      <div class="actions">
+        <button class="secondary" type="button" data-go="pets">Ver meus animais</button>
+      </div>
+      <h2 class="sec">Agora</h2>
+      <div class="item tap" data-go="alertas" aria-label="Ver os horários dos remédios"><h3>Losartana às 08:00</h3><p>50 mg. O aviso sonoro é de exemplo.</p></div>
+      <h2 class="sec">Informativo</h2>
+      <div class="item"><h3>Calor e hidratação</h3><p>Uma nota curta da equipe. Sem pressa de ler agora.</p></div>
+      <div class="actions">
+        <button class="quiet" type="button" data-go="informativos">Ver informativos</button>
+      </div>` },
+    { id: "pets", group: "Animais", title: "Meus animais", heading: "Animais", tab: "pets", html: `
+      <p class="kicker">Os animais ficam aqui. Na hora de agendar, você escolhe se a consulta é sua ou de um deles. Toque no card para abrir a ficha.</p>
+      <div class="item tap" data-go="pet" aria-label="Abrir a ficha da Mel">
+        <div class="between"><h3>Mel · cachorra</h3><span class="badge soft">4 anos</span></div>
+        <p>SRD · porte médio · 12 kg · vacinas em dia</p>
+      </div>
+      <div class="item tap" data-go="pet" aria-label="Abrir a ficha do Bidu">
+        <div class="between"><h3>Bidu · gato</h3><span class="badge soft">2 anos</span></div>
+        <p>Siamês · porte pequeno · 4 kg</p>
+      </div>
+      <div class="actions">
+        <button class="primary" type="button" data-go="pet-novo">Cadastrar animal</button>
+      </div>` },
+    { id: "pet-novo", group: "Animais", title: "Cadastrar animal", heading: "Novo animal", back: "pets", tab: "pets", html: `
+      <p class="kicker">Cadastro rápido. Depois de cada consulta, o histórico fica guardado com o animal.</p>
+      <label class="field"><span>Nome</span><input value="Luna"><small class="hint">Pode ser apelido também.</small></label>
+      <div class="split">
+        <label class="field"><span>Espécie</span><select><option>Cachorro</option><option>Gato</option><option>Ave</option><option>Outro</option></select></label>
+        <label class="field"><span>Porte</span><select><option>Pequeno</option><option>Médio</option><option>Grande</option></select></label>
+      </div>
+      <div class="split">
+        <label class="field"><span>Raça</span><input placeholder="SRD, siamês..."></label>
+        <label class="field"><span>Idade</span><input value="3 anos"><small class="hint">Escreva livre: 3 anos ou 8 meses.</small></label>
+      </div>
+      <label class="field"><span>Observação para o profissional</span><textarea>Assustada com barulho alto.</textarea></label>
+      <div class="actions">
+        <button class="primary" type="button" data-go="pets" data-save="Salvando…" data-done="Animal salvo ✓">Salvar animal</button>
+      </div>` },
+    { id: "pet", group: "Animais", title: "Ficha do animal", heading: "Mel", back: "pets", tab: "pets", html: `
+      <p class="kicker">Tudo o que a profissional vê na consulta da Mel.</p>
+      <div class="item"><h3>Cachorra · SRD</h3><p>Porte médio · 12 kg · 4 anos · vacinas em dia</p></div>
+      <h2 class="sec">Consultas da Mel</h2>
+      <div class="item doc-card tap" data-go="agendar" aria-label="Ver a consulta da Mel">
+        <span class="avatar"><img src="https://randomuser.me/api/portraits/women/90.jpg" alt="Foto da Dra. Renata Mendes"></span>
+        <div class="who">
+          <div class="between"><h3>Amanhã, 10:00</h3><span class="price">R$ 140</span></div>
+          <p class="spec">Dra. Renata · clínica veterinária · a realizar</p>
+        </div>
+      </div>
+      <div class="item doc-card">
+        <span class="avatar"><img src="https://randomuser.me/api/portraits/women/90.jpg" alt="Foto da Dra. Renata Mendes"></span>
+        <div class="who">
+          <h3>2 de setembro</h3>
+          <p class="spec">Dra. Renata · realizada · vacina aplicada</p>
+        </div>
+      </div>
+      <div class="actions">
+        <button class="primary" type="button" data-go="agendar">Agendar consulta para Mel</button>
+      </div>` },
+    { id: "buscar", group: "Dia a dia", title: "Escolher profissional", heading: "Profissionais", tab: "buscar", html: `
+      <p class="kicker">O preço fica sempre à vista, antes de escolher. Toque no profissional para escolher o horário.</p>
+      <label class="field"><span>Nome</span><input placeholder="Buscar por nome" aria-label="Buscar por nome"></label>
+      <div class="chips" role="group" aria-label="Categoria">
+        <button type="button" data-press aria-pressed="true">Clínica</button>
+        <button type="button" data-press>Nutrição</button>
+        <button type="button" data-press>Psicologia</button>
+        <button type="button" data-press>Veterinária</button>
+      </div>
+      <div class="chips equal" role="group" aria-label="Idioma">
+        <button type="button" data-press aria-pressed="true">Português</button>
+        <button type="button" data-press>Inglês</button>
+        <button type="button" data-press>Espanhol</button>
+      </div>
+      <div class="item doc-card tap" data-go="agendar" aria-label="Agendar com a Dra. Marina Alves">
+        <span class="avatar"><img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Foto da Dra. Marina Alves"></span>
+        <div class="who">
+          <div class="between"><h3>Dra. Marina Alves</h3><span class="price pill">R$ 220</span></div>
+          <p class="spec">Clínica geral · CRM-SP</p>
+          <div class="meta"><span class="available">Disponível hoje</span><span class="rating"><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.7-5.2 4.6 1.5 6.8L12 16.9 5.9 20.4l1.5-6.8L2.2 9l6.9-.7z"/></svg>4,9 (512)</span></div>
+        </div>
+      </div>
+      <div class="item doc-card tap" data-go="agendar" aria-label="Agendar com a Dra. Helena Costa">
+        <span class="avatar"><img src="https://randomuser.me/api/portraits/women/68.jpg" alt="Foto da Dra. Helena Costa"></span>
+        <div class="who">
+          <div class="between"><h3>Dra. Helena Costa</h3><span class="price pill">R$ 180</span></div>
+          <p class="spec">Nutrição · CRN-SP</p>
+          <div class="meta"><span class="available">Disponível amanhã</span><span class="rating"><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.7-5.2 4.6 1.5 6.8L12 16.9 5.9 20.4l1.5-6.8L2.2 9l6.9-.7z"/></svg>4,7 (298)</span></div>
+        </div>
+      </div>
+      <div class="item doc-card tap" data-go="agendar" aria-label="Agendar para a Mel com a Dra. Renata Mendes">
+        <span class="avatar"><img src="https://randomuser.me/api/portraits/women/90.jpg" alt="Foto da Dra. Renata Mendes"></span>
+        <div class="who">
+          <div class="between"><h3>Dra. Renata Mendes</h3><span class="price pill">R$ 140</span></div>
+          <p class="spec">Clínica veterinária · CRMV-SP · atende cachorro e gato</p>
+          <div class="meta"><span class="available">Atende hoje à tarde</span><span class="rating"><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.7-5.2 4.6 1.5 6.8L12 16.9 5.9 20.4l1.5-6.8L2.2 9l6.9-.7z"/></svg>4,8 (341)</span></div>
+        </div>
+      </div>` },
+    { id: "agendar", group: "Dia a dia", title: "Agendar", heading: "Agendar", back: "buscar", tab: "buscar", html: `
+      <p class="kicker">Escolha se a consulta é sua ou de um dos seus animais. O preço continua à vista.</p>
+      <div class="chips" role="group" aria-label="Para quem é a consulta">
+        <button type="button" data-press aria-pressed="true">Ana (você)</button>
+        <button type="button" data-press>Mel · cachorra</button>
+        <button type="button" data-press>Bidu · gato</button>
+      </div>
+      <div class="actions">
+        <button class="quiet" type="button" data-go="pet-novo">Cadastrar outro animal</button>
+      </div>
+      <div class="cal" data-dots="26,27,30" data-sel="26" role="group" aria-label="Escolher o dia"></div>
+      <div class="slots" role="group" aria-label="Horário">
+        <button type="button" data-press>08:00</button>
+        <button type="button" data-press>09:40</button>
+        <button type="button" disabled>10:00</button>
+        <button type="button" data-press>13:20</button>
+        <button type="button" data-press aria-pressed="true">16:30</button>
+        <button type="button" disabled>18:00</button>
+      </div>
+      <div class="item doc-card">
+        <span class="avatar"><img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Foto da Dra. Marina Alves"></span>
+        <div class="who">
+          <div class="between"><h3>Dra. Marina Alves</h3><span class="price pill">R$ 220</span></div>
+          <p class="spec">Consulta clínica · vídeo</p>
+          <div class="meta"><span class="rating"><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.7-5.2 4.6 1.5 6.8L12 16.9 5.9 20.4l1.5-6.8L2.2 9l6.9-.7z"/></svg>4,9 (512)</span></div>
+        </div>
+      </div>
+      <label class="check"><input type="checkbox" checked> Aceito o atendimento a distância e autorizo o registro desta consulta.</label>
+      <div class="actions">
+        <button class="primary" type="button" data-go="pagamento">Continuar para o pagamento</button>
+      </div>` },
+    { id: "pagamento", group: "Dia a dia", title: "Pagamento", heading: "Pagamento", back: "agendar", tab: "buscar", html: `
+      <p class="note">Exemplo visual. Nenhum cartão é cobrado aqui.</p>
+      <div class="item"><div class="between"><h3>Cartão final 4242</h3><span class="price">R$ 220</span></div><p>Visa · salvo no perfil</p></div>
+      <div class="actions">
+        <button class="primary" type="button" data-go="inicio" data-save="Agendando…" data-done="Consulta agendada ✓" data-confirm='{"t":"Confirmar a consulta?","d":"Hoje, 16:30 · Dra. Marina · R$ 220 no cartão final 4242.","ok":"Confirmar consulta","no":"Revisar"}'>Confirmar agendamento</button>
+        <button class="quiet" type="button" data-go="cartao">Usar outro cartão</button>
+      </div>` },
+    { id: "atendimento", group: "Dia a dia", title: "Atendimento", heading: "Atendimento", back: "inicio", tab: "inicio", html: `
+      <div class="item" style="display:flex;align-items:center;gap:12px">
+        <span class="avatar"><img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Foto da Dra. Marina Alves"></span>
+        <div><h3 style="margin:0;font-size:16px;letter-spacing:-.02em">Dra. Marina Alves</h3><p style="margin:2px 0 0"><span class="badge" style="background:var(--accent-soft);color:var(--accent-ink)">consulta de hoje</span> · vídeo e conversa</p></div>
+      </div>
+      <div class="chat">
+        <div class="bubble them">Como está a pressão hoje? Pode ligar a câmera quando quiser.</div>
+        <div class="bubble me">Está estável. Vou abrir o vídeo.</div>
+      </div>
+      <div class="item"><h3>Anotação da profissional</h3><p>Manter a losartana no horário e medir a pressão amanhã.</p></div>
+      <h2 class="sec">Como foi</h2>
+      <div class="stars" role="group" aria-label="Avaliar a profissional">
+        <button type="button" data-press>1</button><button type="button" data-press>2</button><button type="button" data-press>3</button><button type="button" data-press>4</button><button type="button" data-press aria-pressed="true">5</button>
+      </div>
+      <div class="actions">
+        <button class="secondary" type="button" data-go="video">Abrir vídeo da consulta</button>
+        <button class="primary" type="button" data-go="historico">Enviar avaliação</button>
+      </div>` },
+    { id: "video", group: "Dia a dia", title: "Vídeo", heading: "Vídeo", back: "atendimento", tab: "inicio", skeleton: true, html: `
+      <div class="item camera"><h3>Câmera de exemplo</h3></div>
+      <p class="kicker">As mesmas ações da conversa: anotação, avaliação e retorno.</p>
+      <div class="actions">
+        <button class="primary" type="button" data-go="atendimento">Voltar para a conversa</button>
+      </div>` },
+    { id: "chat", group: "Dia a dia", title: "Conversa", heading: "Dra. Marina Alves", back: "inicio", tab: "inicio", html: `
+      <div class="item" style="display:flex;align-items:center;gap:12px">
+        <span class="avatar"><img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Foto da Dra. Marina Alves"></span>
+        <div><h3 style="margin:0;font-size:16px;letter-spacing:-.02em">Dra. Marina Alves</h3><p style="margin:2px 0 0"><span class="badge" style="background:var(--accent-soft);color:var(--accent-ink)">online agora</span> responde em poucos minutos</p></div>
+      </div>
+      <div class="chat">
+        <div class="bubble them"><p>Olá, Ana! Vi que está com a losartana em dia, que bom.</p><time>hoje, 9:12</time></div>
+        <div class="bubble me"><p>Obrigada, doutora! A pressão ficou 12/8 hoje de manhã.</p><time>hoje, 9:14</time></div>
+        <div class="bubble them"><p>Ótimo número. Amanhã pode mandar a foto da receita nova?</p><time>hoje, 9:15</time></div>
+        <div class="bubble me"><p>Pode deixar, envio depois do almoço.</p><time>hoje, 9:16</time></div>
+      </div>
+      <div class="chatbar">
+        <input type="text" placeholder="Escrever mensagem" aria-label="Mensagem">
+        <button class="send" type="button" data-go="chat" data-save="Enviando…" data-done="Mensagem enviada ✓" aria-label="Enviar mensagem"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4Z"/></svg></button>
+      </div>
+      <div class="actions">
+        <button class="secondary" type="button" data-go="atendimento">Entrar no atendimento</button>
+      </div>` },
+    { id: "plano", group: "Dia a dia", title: "Plano da semana", heading: "Seu plano", back: "inicio", tab: "inicio", html: `
+      <p class="kicker">Combinado com a Dra. Marina na consulta. Você marca o que já fez.</p>
+      <div class="plan-day">
+        <h3>Segunda — coração</h3>
+        <ul>
+          <li class="ok">Losartana às 08:00</li>
+          <li class="ok">Caminhada leve, 20 minutos</li>
+          <li class="todo">Medir a pressão à noite</li>
+        </ul>
+      </div>
+      <div class="plan-day">
+        <h3>Terça — alimentação</h3>
+        <ul>
+          <li class="ok">Registrar as refeições no aplicativo</li>
+          <li class="todo">Consulta com a nutricionista, 14:00</li>
+        </ul>
+      </div>
+      <div class="plan-day">
+        <h3>Quarta — pets</h3>
+        <ul>
+          <li class="todo">Levar a Mel para passear, 18:00</li>
+          <li class="todo">Dar o vermífugo ao Bidu</li>
+        </ul>
+      </div>
+      <div class="actions">
+        <button class="primary" type="button" data-go="chat" data-save="Enviando…" data-done="Enviado para a Marina ✓">Compartilhar com a Marina</button>
+      </div>` },
+    { id: "historico", group: "Dia a dia", title: "Histórico", heading: "Agenda", tab: "historico", html: `
+      <div class="cal" data-dots="26" data-sel="26" role="group" aria-label="Dias com consulta"></div>
+      <p class="kicker">Consultas de Ana Lima. Toque no card para abrir.</p>
+      <div class="item doc-card tap" data-go="atendimento" aria-label="Abrir a consulta de hoje">
+        <span class="avatar"><img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Foto da Dra. Marina Alves"></span>
+        <div class="who">
+          <div class="between"><h3>Hoje, 16:30</h3><span class="price">R$ 220</span></div>
+          <p class="spec">Dra. Marina · clínica · a realizar</p>
+        </div>
+      </div>
+      <div class="item doc-card">
+        <span class="avatar"><img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Foto da Dra. Marina Alves"></span>
+        <div class="who">
+          <h3>12 de outubro</h3>
+          <p class="spec">Dra. Marina · realizada · retorno sugerido</p>
+        </div>
+      </div>
+      <div class="actions">
+        <button class="primary" type="button" data-go="buscar">Marcar outra consulta</button>
+        <button class="quiet" type="button" data-go="historico" data-save="Cancelando…" data-done="Consulta cancelada (exemplo) ✓" data-confirm='{"t":"Cancelar a consulta de hoje?","d":"Hoje, 16:30 com a Dra. Marina. A vaga volta para a agenda.","ok":"Cancelar consulta","no":"Manter consulta"}'>Cancelar a consulta de hoje</button>
+      </div>` },
+    { id: "medicacoes", group: "Cuidado", title: "Remédios", heading: "Remédios", tab: "medicacoes", html: `
+      <p class="kicker">A lista que o profissional vê na hora da consulta.</p>
+      <div class="item tap" data-go="alertas" aria-label="Ver o calendário de horários"><h3>Losartana</h3><p>50 mg · manhã · uso contínuo</p></div>
+      <div class="item tap" data-go="alertas" aria-label="Ver o calendário de horários"><h3>Vitamina D</h3><p>1 cápsula · após o almoço</p></div>
+      <div class="actions">
+        <button class="primary" type="button" data-go="alertas">Ver o calendário de horários</button>
+      </div>` },
+    { id: "alertas", group: "Cuidado", title: "Horários", heading: "Horários", back: "medicacoes", tab: "medicacoes", html: `
+      <p class="note">Às 08:00 o aplicativo avisa com som e com um aviso na tela. Isto é uma simulação.</p>
+      <div class="cal" data-dots="26,27,28" data-sel="26" role="group" aria-label="Dias com remédio"></div>
+      <div class="item"><h3>08:00 · Losartana</h3><p>50 mg</p></div>
+      <div class="item"><h3>13:00 · Vitamina D</h3><p>1 cápsula</p></div>
+      <div class="actions">
+        <button class="secondary" type="button" data-go="medicacoes">Voltar para a lista</button>
+      </div>` },
+    { id: "informativos", group: "Cuidado", title: "Informativos", heading: "Informativos", back: "inicio", tab: "inicio", html: `
+      <div class="item"><h3>Calor e hidratação</h3><p>Orientação da equipe · hoje</p></div>
+      <div class="item"><h3>Novidade em tratamento</h3><p>Nota curta · ontem</p></div>
+      <div class="actions">
+        <button class="secondary" type="button" data-go="inicio">Voltar ao início</button>
+      </div>` },
+    { id: "financeiro", group: "Conta", title: "Valores pagos", heading: "Valores pagos", back: "perfil", tab: "perfil", html: `
+      <p class="summary">Neste mês: <strong>R$ 220</strong> pagos. Valores de exemplo.</p>
+      <div class="item"><div class="between"><h3>12 de outubro · Marina</h3><span class="price">R$ 220</span></div><p>Pago · cartão final 4242</p></div>
+      <div class="actions">
+        <button class="secondary" type="button" data-go="perfil">Voltar ao perfil</button>
+      </div>` },
+    { id: "cartao", group: "Conta", title: "Cartão", heading: "Cartão", back: "perfil", tab: "perfil", html: `
+      <p class="note">Exemplo visual. Não grave um cartão de verdade aqui.</p>
+      <div class="item"><h3>Visa final 4242</h3><p>Cartão usado nas consultas</p></div>
+      <label class="field"><span>Nome impresso</span><input value="ANA LIMA"></label>
+      <label class="field"><span>Número</span><input value="•••• •••• •••• 4242" inputmode="numeric"></label>
+      <div class="actions">
+        <button class="primary" type="button" data-go="perfil" data-save="Salvando…" data-done="Cartão salvo ✓">Salvar cartão de exemplo</button>
+      </div>` },
+    { id: "perfil", group: "Conta", title: "Perfil", heading: "Perfil", tab: "perfil", html: `
+      <div class="item"><h3>Ana Lima</h3><p>Português · avisos ligados · paciente</p></div>
+      <div class="between item"><div><h3>Avisos de remédio</h3><p>Som e aviso na tela</p></div><button class="switch" type="button" aria-pressed="true" aria-label="Avisos de remédio ligados"><i></i></button></div>
+      <div class="actions">
+        <button class="secondary" type="button" data-go="financeiro">Ver valores pagos</button>
+        <button class="secondary" type="button" data-go="cartao">Cartão salvo</button>
+        <button class="secondary" type="button" data-go="suporte">Políticas e suporte</button>
+        <button class="quiet" type="button" data-go="login">Sair</button>
+      </div>` },
+    { id: "suporte", group: "Conta", title: "Suporte", heading: "Suporte", back: "perfil", tab: "perfil", html: `
+      <div class="item"><h3>Política de uso</h3><p>Texto de exemplo, ainda sem o texto jurídico final.</p></div>
+      <label class="field"><span>Sua dúvida</span><textarea>Não consigo achar o horário da losartana.</textarea></label>
+      <div class="actions">
+        <button class="primary" type="button" data-go="perfil" data-save="Enviando…" data-done="Mensagem enviada ✓">Enviar para o suporte</button>
+      </div>` }
+  ]
+});
+</script>
+</body>
+</html>

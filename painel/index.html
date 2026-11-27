@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Painel da equipe — ReMedYou</title>
+<link rel="stylesheet" href="../css/app.css">
+<link rel="icon" href="../logo.svg">
+</head>
+<body>
+<script src="../proto.js"></script>
+<script>
+RemYou.mount({
+  label: "Painel da equipe",
+  kind: "desk",
+  start: "login",
+  nav: [
+    { id: "inicio", label: "Início" },
+    { id: "pendencias", label: "Aprovar" },
+    { id: "profissionais", label: "Profissionais" },
+    { id: "pacientes", label: "Pacientes" },
+    { id: "especialidades", label: "Especialidades" },
+    { id: "tipos", label: "Tipos" },
+    { id: "financeiro", label: "Financeiro" },
+    { id: "suporte", label: "Suporte" },
+    { id: "equipe", label: "Equipe" },
+    { id: "permissoes", label: "Permissões" }
+  ],
+  screens: [
+    { id: "login", gate: true, group: "Entrada", title: "Entrar", html: `
+      <div class="login-card">
+        <!--brand-->
+        <p class="kicker">Área da equipe. Aqui se confere o conselho e se acompanha a plataforma.</p>
+        <label class="field"><span>E-mail</span><input type="email" value="equipe@remedyou.com" autocomplete="username"></label>
+        <label class="field"><span>Senha</span><input type="password" value="········" autocomplete="current-password"></label>
+        <div class="actions">
+          <button class="primary" type="button" data-go="inicio" data-save="Entrando…" data-done="Bem-vinda, equipe ✓">Entrar no painel</button>
+          <button class="secondary" type="button" data-go="senha">Esqueci a senha</button>
+          <button class="quiet" type="button" data-go="aviso">Ver o aviso de erro</button>
+        </div>
+      </div>` },
+    { id: "senha", gate: true, group: "Entrada", title: "Recuperar senha", html: `
+      <div class="login-card">
+        <!--brand-->
+        <p class="kicker">Enviamos um link de exemplo. Nada sai de verdade neste protótipo.</p>
+        <label class="field"><span>E-mail</span><input type="email" value="equipe@remedyou.com" autocomplete="username"></label>
+        <div class="actions">
+          <button class="primary" type="button" data-go="login">Voltar para entrar</button>
+        </div>
+      </div>` },
+    { id: "aviso", gate: true, group: "Entrada", title: "Aviso no login", html: `
+      <div class="login-card">
+        <!--brand-->
+        <p class="note bad" role="alert">Falta o e-mail e a senha. O aviso fica junto do campo.</p>
+        <label class="field"><span>E-mail</span><input type="email" value="" aria-invalid="true" autocomplete="username"><small class="err">Informe o e-mail para entrar.</small></label>
+        <label class="field"><span>Senha</span><input type="password" value="" aria-invalid="true" autocomplete="current-password"><small class="err">Informe a senha.</small></label>
+        <div class="actions">
+          <button class="primary" type="button" data-go="login">Corrigir e voltar</button>
+        </div>
+      </div>` },
+    { id: "inicio", group: "Painel", title: "Início", html: `
+      <div class="deskhead"><strong>Início</strong><span>Resumo de hoje</span></div>
+      <div class="deskmain">
+        <p class="kicker">Números de exemplo, só para mostrar o painel. Não são dados reais.</p>
+        <div class="totals">
+          <div><strong>128</strong><span>Pacientes</span></div>
+          <div><strong>36</strong><span>Profissionais</span></div>
+          <div><strong>14</strong><span>Consultas hoje · 3 pet</span></div>
+          <div><strong>R$ 4.280</strong><span>Recebido no mês</span></div>
+        </div>
+        <div class="cal" data-dots="26,27,30" data-dots2="27" data-sel="26" role="group" aria-label="Consultas do mês"></div>
+        <div class="cal-legend"><span><i></i>Consulta de pessoa</span><span><i class="pet"></i>Consulta pet</span></div>
+        <h2 class="sec">Para fazer agora</h2>
+        <div class="item tap" data-go="pendencias" aria-label="Ver as pendências de aprovação"><h3>1 profissional aguardando</h3><p>Marina Alves · CRM-SP · comprovante enviado</p></div>
+        <div class="item"><h3>1 consulta veterinária agendada</h3><p>Mel · cachorra de Ana Lima · amanhã, 10:00</p></div>
+        <div class="item tap" data-go="suporte" aria-label="Responder o pedido de suporte"><h3>1 pedido de suporte</h3><p>Ana Lima não acha o horário da losartana</p></div>
+        <div class="actions pair">
+          <button class="primary" type="button" data-go="pendencias">Ver as pendências</button>
+          <button class="secondary" type="button" data-go="suporte">Responder o suporte</button>
+        </div>
+      </div>` },
+    { id: "pendencias", group: "Painel", title: "Pendências", html: `
+      <div class="deskhead"><strong>Aprovar</strong><span>Pendências de cadastro</span></div>
+      <div class="deskmain">
+        <p class="kicker">Quem está esperando a conferência do conselho. O botão Aprovar abre a conferência com todos os dados.</p>
+        <h2 class="sec">Aguardando conferência · 1</h2>
+        <div class="item tap rowline" data-go="aprovacao" aria-label="Aprovar o cadastro de Marina Alves">
+          <div class="grow2">
+            <h3>Marina Alves</h3>
+            <p>Médica · CRM-SP · comprovante de regularidade enviado</p>
+          </div>
+          <span class="badge wait">Aguardando</span>
+          <button class="primary inline" type="button" data-go="aprovacao">Aprovar</button>
+        </div>
+        <h2 class="sec">Já conferidos</h2>
+        <div class="item tap rowline" data-go="aprovacao" aria-label="Abrir o cadastro de Helena Costa">
+          <div class="grow2"><h3>Helena Costa</h3><p>Nutricionista · CRN 33210 · SP</p></div>
+          <span class="badge ok">Liberada</span>
+        </div>
+        <div class="item tap rowline" data-go="aprovacao" aria-label="Abrir o cadastro de Paulo Neri">
+          <div class="grow2"><h3>Paulo Neri</h3><p>Psicólogo · CRP 7781 · RJ</p></div>
+          <span class="badge ok">Liberado</span>
+        </div>
+        <div class="item tap rowline" data-go="aprovacao" aria-label="Abrir o cadastro de Renata Mendes">
+          <div class="grow2"><h3>Renata Mendes</h3><p>Veterinária · CRMV 22109 · SP</p></div>
+          <span class="badge ok">Liberada</span>
+        </div>
+        <p class="kicker">Os que já foram liberados também abrem a conferência, para lembrar como funciona.</p>
+      </div>` },
+    { id: "aprovacao", nav: "pendencias", group: "Painel", title: "Aprovar profissional", html: `
+      <div class="deskhead"><strong>Aprovar</strong><span>Conferência de conselho</span></div>
+      <div class="deskmain">
+        <p class="kicker">Confira o conselho antes de liberar o aplicativo do profissional.</p>
+        <div class="table-card">
+          <table>
+            <tr><th>Nome</th><td>Marina Alves</td></tr>
+            <tr><th>Tipo</th><td>Médica</td></tr>
+            <tr><th>Conselho</th><td>CRM</td></tr>
+            <tr><th>Inscrição</th><td>54321</td></tr>
+            <tr><th>Estado</th><td>SP</td></tr>
+            <tr><th>Comprovante</th><td>regularidade.pdf</td></tr>
+          </table>
+        </div>
+        <label class="field" style="max-width:520px;margin-top:24px"><span>Motivo do bloqueio</span><textarea data-reason placeholder="Escreva o motivo para poder bloquear"></textarea></label>
+        <div class="actions pair">
+          <button class="primary" type="button" data-go="liberado" data-save="Conferindo…" data-done="Profissional liberado ✓" data-confirm='{"t":"Liberar a Marina?","d":"Ela passa a atender no aplicativo do profissional.","ok":"Liberar","no":"Voltar"}'>Liberar</button>
+          <button class="secondary" type="button" data-block disabled data-go="bloqueado" data-confirm='{"t":"Bloquear o acesso?","d":"O bloqueio usa o motivo escrito e a pessoa é avisada.","ok":"Bloquear","no":"Voltar"}'>Bloquear</button>
+        </div>
+        <div class="actions" style="max-width:280px">
+          <button class="quiet" type="button" data-go="pendencias">Voltar para as pendências</button>
+        </div>
+      </div>` },
+    { id: "liberado", nav: "pendencias", group: "Painel", title: "Liberado", html: `
+      <div class="deskhead"><strong>Liberado</strong><span>Profissional pode atender</span></div>
+      <div class="deskmain">
+        <p class="note ok">Marina Alves pode usar o aplicativo do profissional. Isto é um exemplo.</p>
+        <div class="actions" style="max-width:280px">
+          <button class="secondary" type="button" data-go="pendencias">Voltar às pendências</button>
+        </div>
+      </div>` },
+    { id: "bloqueado", nav: "pendencias", group: "Painel", title: "Bloqueado", html: `
+      <div class="deskhead"><strong>Bloqueado</strong><span>Motivo registrado</span></div>
+      <div class="deskmain">
+        <p class="note bad">Bloqueio registrado com o motivo escrito. Sem motivo, o botão não segue.</p>
+        <div class="actions" style="max-width:280px">
+          <button class="secondary" type="button" data-go="pendencias">Voltar às pendências</button>
+        </div>
+      </div>` },
+    { id: "profissionais", group: "Painel", title: "Profissionais", html: `
+      <div class="deskhead"><strong>Profissionais</strong><span>Lista, busca e bloqueio com motivo</span></div>
+      <div class="deskmain">
+        <div class="tools">
+          <label class="field"><span>Buscar</span><input placeholder="Nome, conselho ou estado" aria-label="Buscar profissional"></label>
+          <button class="secondary" type="button" data-go="arquivo">Exportar Excel</button>
+          <button class="secondary" type="button" data-go="arquivo">Exportar PDF</button>
+        </div>
+        <div class="chips" role="group" aria-label="Ordenar por">
+          <button type="button" data-press aria-pressed="true">Nome</button>
+          <button type="button" data-press>Tipo</button>
+          <button type="button" data-press>Conselho</button>
+          <button type="button" data-press>Estado</button>
+        </div>
+        <div class="item tap rowline" data-go="pendencias" aria-label="Abrir o cadastro de Marina Alves">
+          <div class="grow2"><h3>Marina Alves</h3><p>Médica · CRM 54321 · SP</p></div>
+          <span class="badge wait">Aguardando</span>
+        </div>
+        <div class="item tap rowline" data-go="aprovacao" aria-label="Abrir o cadastro de Helena Costa">
+          <div class="grow2"><h3>Helena Costa</h3><p>Nutricionista · CRN 33210 · SP</p></div>
+          <span class="badge ok">Liberada</span>
+        </div>
+        <div class="item tap rowline" data-go="aprovacao" aria-label="Abrir o cadastro de Paulo Neri">
+          <div class="grow2"><h3>Paulo Neri</h3><p>Psicólogo · CRP 7781 · RJ</p></div>
+          <span class="badge ok">Liberado</span>
+        </div>
+        <div class="item tap rowline" data-go="aprovacao" aria-label="Abrir o cadastro de Renata Mendes">
+          <div class="grow2"><h3>Renata Mendes</h3><p>Veterinária · CRMV 22109 · SP</p></div>
+          <span class="badge ok">Liberada</span>
+        </div>
+        <p class="kicker">Toque no cartão para conferir o cadastro ou bloquear com motivo.</p>
+      </div>` },
+    { id: "pacientes", group: "Painel", title: "Pacientes", html: `
+      <div class="deskhead"><strong>Pacientes</strong><span>Quem marca consulta</span></div>
+      <div class="deskmain">
+        <div class="tools">
+          <label class="field"><span>Buscar</span><input value="Ana" aria-label="Buscar paciente"></label>
+          <button class="secondary" type="button" data-go="arquivo">Exportar Excel</button>
+          <button class="secondary" type="button" data-go="arquivo">Exportar PDF</button>
+        </div>
+        <div class="chips" role="group" aria-label="Ordenar por">
+          <button type="button" data-press aria-pressed="true">Nome</button>
+          <button type="button" data-press>Próxima consulta</button>
+          <button type="button" data-press>Animais</button>
+        </div>
+        <div class="item tap rowline" data-go="paciente" aria-label="Abrir o cadastro de Ana Lima">
+          <div class="grow2"><h3>Ana Lima</h3><p>ana@email.com · animais: Mel e Bidu</p></div>
+          <span class="badge soft">Hoje, 16:30</span>
+        </div>
+        <div class="item tap rowline" data-go="paciente" aria-label="Abrir o cadastro de João Pires">
+          <div class="grow2"><h3>João Pires</h3><p>joao@email.com · sem animais</p></div>
+          <span class="badge soft">Amanhã, 9:00</span>
+        </div>
+        <p class="kicker">Toque no cartão para abrir o cadastro.</p>
+      </div>` },
+    { id: "paciente", nav: "pacientes", group: "Painel", title: "Cadastro do paciente", html: `
+      <div class="deskhead"><strong>Ana Lima</strong><span>Cadastro do paciente</span></div>
+      <div class="deskmain">
+        <p class="kicker">Dados do cadastro de Ana Lima.</p>
+        <div class="table-card">
+          <table>
+            <tr><th>E-mail</th><td>ana@email.com</td></tr>
+            <tr><th>Idioma</th><td>Português</td></tr>
+            <tr><th>Remédios</th><td>Losartana 50 mg · Vitamina D</td></tr>
+            <tr><th>Animais</th><td>Mel (cachorra) · Bidu (gato)</td></tr>
+            <tr><th>Próxima consulta</th><td>Hoje, 16:30 · Dra. Marina · R$ 220</td></tr>
+          </table>
+        </div>
+        <div class="actions" style="max-width:280px">
+          <button class="secondary" type="button" data-go="pacientes">Voltar à lista</button>
+        </div>
+      </div>` },
+    { id: "especialidades", group: "Painel", title: "Especialidades", html: `
+      <div class="deskhead"><strong>Especialidades</strong><span>O que aparece no cadastro do profissional</span></div>
+      <div class="deskmain">
+        <div class="item"><h3>Clínica geral</h3><p>Visível no aplicativo</p></div>
+        <div class="item"><h3>Nutrição</h3><p>Visível no aplicativo</p></div>
+        <div class="item"><h3>Psicologia</h3><p>Visível no aplicativo</p></div>
+        <div class="item"><h3>Clínica veterinária</h3><p>Visível no aplicativo · para animais</p></div>
+        <label class="field" style="max-width:420px"><span>Nova especialidade</span><input placeholder="Nome da especialidade"></label>
+        <div class="actions" style="max-width:280px">
+          <button class="primary" type="button" data-go="especialidades" data-save="Guardando…" data-done="Exemplo guardado ✓">Guardar exemplo</button>
+        </div>
+      </div>` },
+    { id: "tipos", group: "Painel", title: "Tipos de profissional", html: `
+      <div class="deskhead"><strong>Tipos</strong><span>O que o profissional escolhe ao se cadastrar</span></div>
+      <div class="deskmain">
+        <div class="item"><h3>Médica</h3><p>Conselho: CRM</p></div>
+        <div class="item"><h3>Nutricionista</h3><p>Conselho: CRN</p></div>
+        <div class="item"><h3>Psicóloga</h3><p>Conselho: CRP</p></div>
+        <div class="item"><h3>Veterinária</h3><p>Conselho: CRMV</p></div>
+        <label class="field" style="max-width:420px"><span>Novo tipo</span><input placeholder="Nome do tipo"></label>
+        <div class="actions" style="max-width:280px">
+          <button class="primary" type="button" data-go="tipos" data-save="Guardando…" data-done="Exemplo guardado ✓">Guardar exemplo</button>
+        </div>
+      </div>` },
+    { id: "financeiro", group: "Painel", title: "Financeiro", html: `
+      <div class="deskhead"><strong>Financeiro</strong><span>Assinaturas e consultas · valores de exemplo</span></div>
+      <div class="deskmain">
+        <div class="totals">
+          <div><strong>R$ 1.840</strong><span>Assinaturas no mês</span></div>
+          <div><strong>R$ 2.440</strong><span>Consultas no mês</span></div>
+          <div><strong>R$ 4.280</strong><span>Total recebido</span></div>
+          <div><strong>3</strong><span>Pagamentos de hoje</span></div>
+        </div>
+        <div class="tools">
+          <label class="field"><span>Buscar</span><input placeholder="Paciente ou profissional" aria-label="Buscar lançamento"></label>
+          <button class="secondary" type="button" data-go="arquivo">Exportar Excel</button>
+          <button class="secondary" type="button" data-go="arquivo">Exportar PDF</button>
+        </div>
+        <div class="item rowline">
+          <div class="grow2"><h3>Consulta · Ana Lima · Marina Alves</h3><p>Hoje · consulta de pessoa</p></div>
+          <span class="price pill">R$ 220</span>
+        </div>
+        <div class="item rowline">
+          <div class="grow2"><h3>Consulta pet · Mel · Renata Mendes</h3><p>Amanhã · consulta de animal</p></div>
+          <span class="price pill">R$ 140</span>
+        </div>
+        <div class="item rowline">
+          <div class="grow2"><h3>Assinatura · João Pires</h3><p>Ontem · plano mensal</p></div>
+          <span class="price pill">R$ 39</span>
+        </div>
+      </div>` },
+    { id: "suporte", group: "Painel", title: "Suporte", html: `
+      <div class="deskhead"><strong>Suporte</strong><span>Pedidos que chegam dos aplicativos</span></div>
+      <div class="deskmain">
+        <button class="searchbar" type="button" data-go="suporte" data-save="Filtrando…" data-done="Lista filtrada (exemplo)" aria-label="Buscar pedido de suporte" style="max-width:420px"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="m16 16 4 4"/></svg>Buscar pedido de suporte</button>
+        <div class="item"><h3>Ana Lima · hoje</h3><p>Não consigo achar o horário da losartana.</p></div>
+        <label class="field" style="max-width:560px"><span>Resposta</span><textarea>O horário está em Remédios, no calendário das 08:00.</textarea></label>
+        <div class="actions" style="max-width:280px">
+          <button class="primary" type="button" data-go="inicio" data-save="Enviando…" data-done="Resposta enviada ✓">Enviar resposta de exemplo</button>
+        </div>
+      </div>` },
+    { id: "equipe", group: "Painel", title: "Equipe e acessos", html: `
+      <div class="deskhead"><strong>Equipe</strong><span>Quem entra no painel e o que pode fazer</span></div>
+      <div class="deskmain">
+        <button class="searchbar" type="button" data-go="equipe" data-save="Filtrando…" data-done="Filtro aplicado (exemplo)" aria-label="Buscar pessoa da equipe" style="max-width:420px"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="m16 16 4 4"/></svg>Buscar pessoa da equipe</button>
+        <div class="item"><h3>Clara Mendes</h3><p>equipe@remedyou.com · pode aprovar e bloquear</p></div>
+        <div class="item"><h3>Rui Santos</h3><p>rui@remedyou.com · só consulta listas</p></div>
+        <h2 class="sec">Novo acesso</h2>
+        <div class="split" style="max-width:640px">
+          <label class="field"><span>Nome</span><input placeholder="Nome da pessoa"></label>
+          <label class="field"><span>E-mail</span><input type="email" placeholder="email@remedyou.com"><small class="hint">Se errar, dá para corrigir depois.</small></label>
+        </div>
+        <label class="check"><input type="checkbox" checked> Pode aprovar profissional</label>
+        <label class="check"><input type="checkbox"> Pode ver o financeiro</label>
+        <div class="actions" style="max-width:280px">
+          <button class="primary" type="button" data-go="equipe" data-save="Guardando…" data-done="Acesso criado ✓">Guardar acesso de exemplo</button>
+        </div>
+        <p class="kicker">O que cada acesso vê no menu fica na tela Permissões, logo ao lado desta.</p>
+      </div>` },
+    { id: "permissoes", group: "Painel", title: "Permissões de menu", html: `
+      <div class="deskhead"><strong>Permissões de menu</strong><span>O que cada acesso vê no menu do lado</span></div>
+      <div class="deskmain">
+        <p class="kicker">Cada pessoa da equipe vê só os menus marcados aqui. Desmarcou, o menu some para ela no próximo acesso. Exemplo com três acessos.</p>
+        <div class="table-card">
+          <table class="perm-matrix">
+            <thead><tr><th>Menu</th><th>Clara · coordenação</th><th>Rui · recepção</th><th>Sandra · financeiro</th></tr></thead>
+            <tbody>
+              <tr><td>Início</td><td><input type="checkbox" checked aria-label="Clara vê Início"></td><td><input type="checkbox" checked aria-label="Rui vê Início"></td><td><input type="checkbox" checked aria-label="Sandra vê Início"></td></tr>
+              <tr><td>Aprovar</td><td><input type="checkbox" checked aria-label="Clara vê Aprovar"></td><td><input type="checkbox" aria-label="Rui vê Aprovar"></td><td><input type="checkbox" aria-label="Sandra vê Aprovar"></td></tr>
+              <tr><td>Profissionais</td><td><input type="checkbox" checked aria-label="Clara vê Profissionais"></td><td><input type="checkbox" checked aria-label="Rui vê Profissionais"></td><td><input type="checkbox" aria-label="Sandra vê Profissionais"></td></tr>
+              <tr><td>Pacientes</td><td><input type="checkbox" checked aria-label="Clara vê Pacientes"></td><td><input type="checkbox" checked aria-label="Rui vê Pacientes"></td><td><input type="checkbox" aria-label="Sandra vê Pacientes"></td></tr>
+              <tr><td>Especialidades</td><td><input type="checkbox" checked aria-label="Clara vê Especialidades"></td><td><input type="checkbox" checked aria-label="Rui vê Especialidades"></td><td><input type="checkbox" aria-label="Sandra vê Especialidades"></td></tr>
+              <tr><td>Tipos</td><td><input type="checkbox" checked aria-label="Clara vê Tipos"></td><td><input type="checkbox" aria-label="Rui vê Tipos"></td><td><input type="checkbox" aria-label="Sandra vê Tipos"></td></tr>
+              <tr><td>Financeiro</td><td><input type="checkbox" checked aria-label="Clara vê Financeiro"></td><td><input type="checkbox" aria-label="Rui vê Financeiro"></td><td><input type="checkbox" checked aria-label="Sandra vê Financeiro"></td></tr>
+              <tr><td>Suporte</td><td><input type="checkbox" checked aria-label="Clara vê Suporte"></td><td><input type="checkbox" checked aria-label="Rui vê Suporte"></td><td><input type="checkbox" aria-label="Sandra vê Suporte"></td></tr>
+              <tr><td>Equipe</td><td><input type="checkbox" checked aria-label="Clara vê Equipe"></td><td><input type="checkbox" aria-label="Rui vê Equipe"></td><td><input type="checkbox" aria-label="Sandra vê Equipe"></td></tr>
+              <tr><td>Permissões</td><td><input type="checkbox" checked aria-label="Clara vê Permissões"></td><td><input type="checkbox" aria-label="Rui vê Permissões"></td><td><input type="checkbox" aria-label="Sandra vê Permissões"></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="actions" style="max-width:280px">
+          <button class="primary" type="button" data-go="permissoes" data-save="Guardando…" data-done="Permissões guardadas ✓">Guardar exemplo</button>
+        </div>
+      </div>` },
+    { id: "arquivo", nav: "profissionais", group: "Painel", title: "Arquivo de exemplo", html: `
+      <div class="deskhead"><strong>Exportar</strong><span>Excel e PDF</span></div>
+      <div class="deskmain">
+        <p class="note">O botão existe em todas as listas. Neste protótipo o arquivo não é gerado de verdade.</p>
+        <div class="actions" style="max-width:280px">
+          <button class="secondary" type="button" data-go="profissionais">Voltar à lista</button>
+        </div>
+      </div>` }
+  ]
+});
+</script>
+</body>
+</html>

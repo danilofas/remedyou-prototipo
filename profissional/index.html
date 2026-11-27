@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>App do profissional — ReMedYou</title>
+<link rel="stylesheet" href="../css/app.css">
+</head>
+<body>
+<script src="../proto.js"></script>
+<script>
+RemYou.mount({
+  label: "App do profissional",
+  kind: "phone",
+  start: "login",
+  tabs: [
+    { id: "inicio", label: "Início", icon: "home" },
+    { id: "agenda", label: "Agenda", icon: "calendar" },
+    { id: "abertos", label: "Atender", icon: "chat" },
+    { id: "financeiro", label: "Valores", icon: "wallet" },
+    { id: "perfil", label: "Perfil", icon: "user" }
+  ],
+  screens: [
+    { id: "login", gate: true, group: "Entrada", title: "Entrar", heading: "Entrar", tab: "perfil", html: `
+      <!--brand-->
+      <p class="kicker">Área de quem atende. Separada do aplicativo de quem marca consulta.</p>
+      <label class="field"><span>E-mail</span><input type="email" value="marina@clinica.com" autocomplete="username"></label>
+      <label class="field"><span>Senha</span><input type="password" value="········" autocomplete="current-password"></label>
+      <div class="actions">
+        <button class="primary" type="button" data-go="inicio" data-save="Entrando…" data-done="Bem-vinda, Dra. Marina ✓">Entrar no início</button>
+        <button class="secondary" type="button" data-go="cadastro">Criar cadastro profissional</button>
+        <button class="quiet" type="button" data-go="senha">Esqueci a senha</button>
+      </div>` },
+    { id: "senha", gate: true, group: "Entrada", title: "Recuperar senha", heading: "Recuperar senha", tab: "perfil", html: `
+      <!--brand-->
+      <p class="kicker">Link de exemplo. Nada é enviado de verdade neste protótipo.</p>
+      <label class="field"><span>E-mail</span><input type="email" value="marina@clinica.com"></label>
+      <div class="actions">
+        <button class="primary" type="button" data-go="login">Voltar para entrar</button>
+      </div>` },
+    { id: "cadastro", group: "Entrada", title: "Cadastro e conselho", heading: "Cadastro", back: "login", tab: "perfil", html: `
+      <p class="kicker">A equipe confere o conselho antes de liberar o atendimento.</p>
+      <label class="field"><span>Nome</span><input value="Marina Alves"></label>
+      <div class="split">
+        <label class="field"><span>Tipo</span><select><option>Médica</option><option>Nutricionista</option><option>Psicóloga</option><option>Veterinária</option></select></label>
+        <label class="field"><span>Estado</span><select><option>SP</option><option>RJ</option><option>MG</option></select></label>
+      </div>
+      <div class="split">
+        <label class="field"><span>Conselho</span><input value="CRM"></label>
+        <label class="field"><span>Inscrição</span><input value="54321"><small class="hint">Só o número. Se errar, dá para corrigir depois.</small></label>
+      </div>
+      <label class="field"><span>Idiomas de atendimento</span><select><option>Português</option><option>Português e inglês</option><option>Português e espanhol</option></select></label>
+      <p class="file">Comprovante de regularidade.pdf</p>
+      <div class="actions">
+        <button class="primary" type="button" data-go="inicio">Enviar para conferência</button>
+      </div>` },
+    { id: "inicio", group: "Dia a dia", title: "Início", heading: "Olá, Marina", tab: "inicio", html: `
+      <div class="between item">
+        <div><h3>Disponível agora</h3><p>Para receber um atendimento imediato</p></div>
+        <button class="switch" type="button" aria-pressed="true" data-press aria-label="Ficar disponível agora"><i></i></button>
+      </div>
+      <p class="summary"><strong>4</strong> consultas hoje · <strong>R$ 420</strong> a receber. Números de exemplo.</p>
+      <p class="kicker">Toque na consulta para abrir o atendimento.</p>
+      <div class="item tap" data-go="atendimento" aria-label="Abrir o atendimento das 16:30"><h3>16:30 · Ana Lima</h3><p>Consulta clínica · a realizar</p></div>
+      <div class="item tap" data-go="atendimento-pet" aria-label="Abrir o atendimento da Mel"><h3>Amanhã, 10:00 · Mel</h3><p>Consulta veterinária · cachorra de Ana Lima · a realizar</p></div>
+      <div class="actions">
+        <button class="secondary" type="button" data-go="agenda">Ajustar agenda e preços</button>
+      </div>` },
+    { id: "agenda", group: "Dia a dia", title: "Agenda e preços", heading: "Agenda", tab: "agenda", html: `
+      <div class="cal" data-dots="26,27,30" data-sel="26" role="group" aria-label="Dias de atendimento"></div>
+      <p class="kicker">Marque os períodos em que atende e quanto cobra em cada um. Quem agenda vê o valor do horário escolhido.</p>
+      <div class="item">
+        <h3>Manhã</h3>
+        <div style="display:grid;grid-template-columns:1fr 1fr 96px;gap:10px;align-items:end">
+          <label class="field" style="margin-bottom:0"><span>Início</span><select aria-label="Início do período da manhã"><option>00:00</option><option>01:00</option><option>02:00</option><option>03:00</option><option>04:00</option><option>05:00</option><option>06:00</option><option>07:00</option><option selected>08:00</option><option>09:00</option><option>10:00</option><option>11:00</option><option>12:00</option><option>13:00</option><option>14:00</option><option>15:00</option><option>16:00</option><option>17:00</option><option>18:00</option><option>19:00</option><option>20:00</option><option>21:00</option><option>22:00</option><option>23:00</option></select></label>
+          <label class="field" style="margin-bottom:0"><span>Fim</span><select aria-label="Fim do período da manhã"><option>00:00</option><option>01:00</option><option>02:00</option><option>03:00</option><option>04:00</option><option>05:00</option><option>06:00</option><option>07:00</option><option>08:00</option><option>09:00</option><option>10:00</option><option>11:00</option><option selected>12:00</option><option>13:00</option><option>14:00</option><option>15:00</option><option>16:00</option><option>17:00</option><option>18:00</option><option>19:00</option><option>20:00</option><option>21:00</option><option>22:00</option><option>23:00</option></select></label>
+          <label class="field" style="margin-bottom:0"><span>Valor</span><input value="R$ 180" aria-label="Valor da consulta no período da manhã"></label>
+        </div>
+      </div>
+      <div class="item">
+        <h3>Tarde</h3>
+        <div style="display:grid;grid-template-columns:1fr 1fr 96px;gap:10px;align-items:end">
+          <label class="field" style="margin-bottom:0"><span>Início</span><select aria-label="Início do período da tarde"><option>00:00</option><option>01:00</option><option>02:00</option><option>03:00</option><option>04:00</option><option>05:00</option><option>06:00</option><option>07:00</option><option>08:00</option><option>09:00</option><option>10:00</option><option>11:00</option><option>12:00</option><option>13:00</option><option selected>14:00</option><option>15:00</option><option>16:00</option><option>17:00</option><option>18:00</option><option>19:00</option><option>20:00</option><option>21:00</option><option>22:00</option><option>23:00</option></select></label>
+          <label class="field" style="margin-bottom:0"><span>Fim</span><select aria-label="Fim do período da tarde"><option>00:00</option><option>01:00</option><option>02:00</option><option>03:00</option><option>04:00</option><option>05:00</option><option>06:00</option><option>07:00</option><option>08:00</option><option>09:00</option><option>10:00</option><option>11:00</option><option>12:00</option><option>13:00</option><option>14:00</option><option>15:00</option><option>16:00</option><option>17:00</option><option>18:00</option><option selected>19:00</option><option>20:00</option><option>21:00</option><option>22:00</option><option>23:00</option></select></label>
+          <label class="field" style="margin-bottom:0"><span>Valor</span><input value="R$ 220" aria-label="Valor da consulta no período da tarde"></label>
+        </div>
+      </div>
+      <div class="actions">
+        <button class="secondary" type="button" data-go="agenda" data-save="Adicionando…" data-done="Período adicionado (exemplo) ✓">Adicionar outro período</button>
+        <button class="primary" type="button" data-go="inicio" data-save="Salvando…" data-done="Agenda salva ✓">Salvar agenda</button>
+      </div>` },
+    { id: "abertos", group: "Dia a dia", title: "A realizar", heading: "A realizar", tab: "abertos", html: `
+      <button class="searchbar" type="button" data-go="abertos" data-save="Filtrando…" data-done="Lista filtrada (exemplo)" aria-label="Buscar paciente ou animal"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="m16 16 4 4"/></svg>Buscar paciente ou animal</button>
+      <div class="cal" data-dots="26,27" data-sel="26" role="group" aria-label="Dias com consulta"></div>
+      <p class="kicker">Toque na consulta para abrir o atendimento.</p>
+      <div class="item tap" data-go="atendimento" aria-label="Começar o atendimento das 16:30"><h3>Hoje, 16:30 · Ana Lima</h3><p>Consulta clínica · vídeo</p></div>
+      <div class="item tap" data-go="atendimento-pet" aria-label="Abrir o atendimento da Mel"><h3>Amanhã, 10:00 · Mel</h3><p>Consulta veterinária · cachorra de Ana Lima · vídeo</p></div>
+      <div class="item tap" data-go="atendimento" aria-label="Abrir o retorno das 9:00"><h3>Amanhã, 9:00 · retorno</h3><p>Mesma paciente · conversa</p></div>` },
+    { id: "historico", group: "Dia a dia", title: "Já realizados", heading: "Histórico", back: "abertos", tab: "abertos", html: `
+      <div class="item tap" data-go="atendimento" aria-label="Abrir a consulta realizada"><h3>12 de outubro · Ana Lima</h3><p>Realizada · retorno sugerido · avaliação 5</p></div>
+      <div class="actions">
+        <button class="secondary" type="button" data-go="abertos">Voltar aos atendimentos</button>
+      </div>` },
+    { id: "atendimento", group: "Atendimento", title: "Conversa", heading: "Atendimento", back: "abertos", tab: "abertos", html: `
+      <div class="item" style="display:flex;align-items:center;gap:12px">
+        <span class="avatar"><img src="https://randomuser.me/api/portraits/women/63.jpg" alt="Foto de Ana Lima"></span>
+        <div><h3 style="margin:0;font-size:16px;letter-spacing:-.02em">Ana Lima</h3><p style="margin:2px 0 0"><span class="badge" style="background:var(--accent-soft);color:var(--accent-ink)">consulta de hoje</span> · clínica geral · teleconsulta</p></div>
+      </div>
+      <div class="chat">
+        <div class="bubble me">Como está a pressão hoje?</div>
+        <div class="bubble them">Está estável.</div>
+      </div>
+      <label class="field"><span>Anotação que fica nesta consulta</span><textarea>Manter a losartana e medir a pressão amanhã.</textarea></label>
+      <div class="actions">
+        <button class="secondary" type="button" data-go="chat">Abrir mensagens</button>
+        <button class="secondary" type="button" data-go="medicacoes">Ver remédios em uso</button>
+        <button class="secondary" type="button" data-go="video">Abrir vídeo</button>
+        <button class="primary" type="button" data-go="concluir">Concluir consulta</button>
+      </div>` },
+    { id: "atendimento-pet", group: "Atendimento", title: "Atendimento do animal", heading: "Atendimento", back: "abertos", tab: "abertos", html: `
+      <div class="item" style="display:flex;align-items:center;gap:12px">
+        <span class="avatar"><img src="https://randomuser.me/api/portraits/women/63.jpg" alt="Foto de Ana Lima"></span>
+        <div><h3 style="margin:0;font-size:16px;letter-spacing:-.02em">Ana Lima</h3><p style="margin:2px 0 0"><span class="badge" style="background:var(--accent-soft);color:var(--accent-ink)">Mel · cachorra</span> · consulta veterinária</p></div>
+      </div>
+      <div class="item"><h3>Ficha da Mel</h3><p>Cachorra · SRD · porte médio · 12 kg · 4 anos · vacinas em dia</p></div>
+      <div class="chat">
+        <div class="bubble me">Ana, como está a alimentação da Mel?</div>
+        <div class="bubble them">Está bem. Ela come ração leve duas vezes por dia.</div>
+      </div>
+      <label class="field"><span>Anotação que fica nesta consulta</span><textarea>Manter ração leve. Retorno para vacina em 30 dias.</textarea></label>
+      <div class="actions">
+        <button class="primary" type="button" data-go="concluir">Concluir consulta</button>
+        <button class="secondary" type="button" data-go="abertos">Voltar aos atendimentos</button>
+      </div>` },
+    { id: "video", group: "Atendimento", title: "Vídeo", heading: "Vídeo", back: "atendimento", tab: "abertos", skeleton: true, html: `
+      <div class="item camera"><h3>Câmera de exemplo</h3></div>
+      <p class="kicker">Anotação, avaliação e conclusão continuam disponíveis.</p>
+      <div class="actions">
+        <button class="primary" type="button" data-go="atendimento">Voltar para a conversa</button>
+      </div>` },
+    { id: "chat", group: "Atendimento", title: "Mensagens", heading: "Ana Lima", back: "atendimento", tab: "abertos", html: `
+      <div class="item" style="display:flex;align-items:center;gap:12px">
+        <span class="avatar"><img src="https://randomuser.me/api/portraits/women/63.jpg" alt="Foto de Ana Lima"></span>
+        <div><h3 style="margin:0;font-size:16px;letter-spacing:-.02em">Ana Lima</h3><p style="margin:2px 0 0"><span class="badge" style="background:var(--accent-soft);color:var(--accent-ink)">online agora</span> · losartana 50 mg em dia</p></div>
+      </div>
+      <div class="chat">
+        <div class="bubble me"><p>Olá, Ana! Vi que está com a losartana em dia, que bom.</p><time>hoje, 9:12</time></div>
+        <div class="bubble them"><p>Obrigada, doutora! A pressão ficou 12/8 hoje de manhã.</p><time>hoje, 9:14</time></div>
+        <div class="bubble me"><p>Ótimo número. Amanhã pode mandar a foto da receita nova?</p><time>hoje, 9:15</time></div>
+        <div class="bubble them"><p>Pode deixar, envio depois do almoço.</p><time>hoje, 9:16</time></div>
+      </div>
+      <div class="chatbar">
+        <input type="text" placeholder="Escrever mensagem" aria-label="Mensagem">
+        <button class="send" type="button" data-go="chat" data-save="Enviando…" data-done="Mensagem enviada ✓" aria-label="Enviar mensagem"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4Z"/></svg></button>
+      </div>
+      <div class="actions">
+        <button class="secondary" type="button" data-go="atendimento">Abrir o atendimento</button>
+        <button class="quiet" type="button" data-go="chat" data-save="Enviando…" data-done="Lembrete enviado ✓">Enviar lembrete do plano</button>
+      </div>` },
+    { id: "concluir", group: "Atendimento", title: "Concluir", heading: "Concluir", back: "atendimento", tab: "abertos", html: `
+      <label class="field"><span>Recomendação</span><textarea>Retorno em 7 dias para rever a pressão.</textarea></label>
+      <div class="choice">
+        <button type="button" data-press aria-pressed="true">Concluir agora</button>
+        <button type="button" data-press>Agendar retorno</button>
+      </div>
+      <p class="kicker">Avaliação do paciente, de 1 a 5.</p>
+      <div class="stars" role="group" aria-label="Avaliar o paciente">
+        <button type="button" data-press>1</button><button type="button" data-press>2</button><button type="button" data-press>3</button><button type="button" data-press>4</button><button type="button" data-press aria-pressed="true">5</button>
+      </div>
+      <div class="actions">
+        <button class="primary" type="button" data-go="alertas" data-save="Salvando…" data-done="Alerta montado ✓" data-confirm='{"t":"Concluir a consulta?","d":"A anotação, a recomendação e os alertas ficam registrados para a Ana.","ok":"Concluir consulta","no":"Voltar"}'>Salvar e montar alertas</button>
+      </div>` },
+    { id: "medicacoes", group: "Atendimento", title: "Remédios do paciente", heading: "Remédios", back: "atendimento", tab: "abertos", html: `
+      <p class="kicker">O que Ana registrou para a consulta.</p>
+      <div class="item"><h3>Losartana</h3><p>50 mg pela manhã</p></div>
+      <div class="item"><h3>Vitamina D</h3><p>1 cápsula após o almoço</p></div>
+      <div class="actions">
+        <button class="primary" type="button" data-go="alertas">Montar calendário de alertas</button>
+      </div>` },
+    { id: "alertas", group: "Atendimento", title: "Alertas de remédio", heading: "Alertas", back: "medicacoes", tab: "abertos", html: `
+      <p class="kicker">Isto aparece no calendário de quem cuida do paciente.</p>
+      <label class="field"><span>Remédio</span><input value="Losartana"></label>
+      <label class="field"><span>Período</span><input value="Uso contínuo"></label>
+      <label class="field"><span>Horário</span><input value="08:00"></label>
+      <label class="field"><span>Quantidade</span><input value="50 mg"></label>
+      <div class="actions">
+        <button class="primary" type="button" data-go="historico" data-save="Salvando…" data-done="Alerta salvo ✓">Salvar e ir ao histórico</button>
+      </div>` },
+    { id: "financeiro", group: "Conta", title: "A receber", heading: "Valores", tab: "financeiro", html: `
+      <p class="summary">A receber: <strong>R$ 420</strong>. Já recebido: <strong>R$ 220</strong>. Exemplo, sem dado bancário real.</p>
+      <div class="item"><div class="between"><h3>Ana Lima · hoje</h3><span class="price">R$ 220</span></div><p>A receber após a consulta</p></div>
+      <div class="item"><div class="between"><h3>12 de outubro</h3><span class="price">R$ 220</span></div><p>Recebido</p></div>
+      <div class="actions">
+        <button class="secondary" type="button" data-go="banco">Dados para receber</button>
+      </div>` },
+    { id: "banco", group: "Conta", title: "Dados bancários", heading: "Recebimento", back: "financeiro", tab: "financeiro", html: `
+      <p class="note">Exemplo visual. Não preencha uma conta verdadeira neste protótipo.</p>
+      <label class="field"><span>Banco</span><input value="Banco de exemplo"></label>
+      <label class="field"><span>Agência</span><input value="0001"></label>
+      <label class="field"><span>Conta</span><input value="12345-6"></label>
+      <div class="actions">
+        <button class="primary" type="button" data-go="financeiro" data-save="Salvando…" data-done="Dados salvos ✓">Salvar dados de exemplo</button>
+      </div>` },
+    { id: "perfil", group: "Conta", title: "Perfil", heading: "Perfil", tab: "perfil", html: `
+      <div class="item"><h3>Marina Alves</h3><p>CRM-SP 54321 · português · aguardando conferência da equipe</p></div>
+      <div class="between item"><div><h3>Disponível agora</h3><p>Receber atendimento imediato</p></div><button class="switch" type="button" aria-pressed="true" aria-label="Disponível agora"><i></i></button></div>
+      <div class="actions">
+        <button class="secondary" type="button" data-go="cadastro">Atualizar conselho e comprovante</button>
+        <button class="secondary" type="button" data-go="historico">Histórico de consultas</button>
+        <button class="secondary" type="button" data-go="suporte">Políticas e suporte</button>
+        <button class="quiet" type="button" data-go="login">Sair</button>
+      </div>` },
+    { id: "suporte", group: "Conta", title: "Suporte", heading: "Suporte", back: "perfil", tab: "perfil", html: `
+      <div class="item"><h3>Política de uso</h3><p>Texto de exemplo, ainda sem o texto jurídico final.</p></div>
+      <label class="field"><span>Sua dúvida</span><textarea>Meu comprovante foi recusado.</textarea></label>
+      <div class="actions">
+        <button class="primary" type="button" data-go="perfil" data-save="Enviando…" data-done="Mensagem enviada ✓">Enviar para o suporte</button>
+      </div>` }
+  ]
+});
+</script>
+</body>
+</html>
