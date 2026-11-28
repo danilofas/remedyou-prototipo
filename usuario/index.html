@@ -51,9 +51,9 @@ RemYou.mount({
     { id: "inicio", group: "Dia a dia", title: "Início", heading: "Olá, Ana", tab: "inicio", html: `
       <button class="searchbar" type="button" data-go="buscar" aria-label="Buscar no ReMedYou"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="m16 16 4 4"/></svg>Buscar profissional, remédio ou animal</button>
       <p class="summary">Próximo atendimento: <strong>hoje, 16:30</strong>, com Dra. Marina. Consulta clínica. <strong>R$ 220</strong>.</p>
-      <div class="chips" role="group" aria-label="Atalhos">
-        <button type="button" data-go="chat">Falar com a Marina</button>
-        <button type="button" data-go="plano">Plano da semana</button>
+      <div class="actions">
+        <button class="secondary" type="button" data-go="chat">Falar com a Marina</button>
+        <button class="secondary" type="button" data-go="plano">Plano da semana</button>
       </div>
       <div class="item doc-card tap" data-go="atendimento" aria-label="Abrir o atendimento de hoje">
         <span class="avatar"><img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Foto da Dra. Marina Alves"></span>
@@ -134,16 +134,9 @@ RemYou.mount({
     { id: "buscar", group: "Dia a dia", title: "Escolher profissional", heading: "Profissionais", tab: "buscar", html: `
       <p class="kicker">O preço fica sempre à vista, antes de escolher. Toque no profissional para escolher o horário.</p>
       <label class="field"><span>Nome</span><input placeholder="Buscar por nome" aria-label="Buscar por nome"></label>
-      <div class="chips" role="group" aria-label="Categoria">
-        <button type="button" data-press aria-pressed="true">Clínica</button>
-        <button type="button" data-press>Nutrição</button>
-        <button type="button" data-press>Psicologia</button>
-        <button type="button" data-press>Veterinária</button>
-      </div>
-      <div class="chips equal" role="group" aria-label="Idioma">
-        <button type="button" data-press aria-pressed="true">Português</button>
-        <button type="button" data-press>Inglês</button>
-        <button type="button" data-press>Espanhol</button>
+      <div class="split">
+        <label class="field"><span>Categoria</span><select aria-label="Filtrar por categoria"><option selected>Clínica</option><option>Nutrição</option><option>Psicologia</option><option>Veterinária</option></select></label>
+        <label class="field"><span>Idioma</span><select aria-label="Filtrar por idioma"><option selected>Português</option><option>Inglês</option><option>Espanhol</option></select></label>
       </div>
       <div class="item doc-card tap" data-go="agendar" aria-label="Agendar com a Dra. Marina Alves">
         <span class="avatar"><img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Foto da Dra. Marina Alves"></span>
@@ -171,23 +164,12 @@ RemYou.mount({
       </div>` },
     { id: "agendar", group: "Dia a dia", title: "Agendar", heading: "Agendar", back: "buscar", tab: "buscar", html: `
       <p class="kicker">Escolha se a consulta é sua ou de um dos seus animais. O preço continua à vista.</p>
-      <div class="chips" role="group" aria-label="Para quem é a consulta">
-        <button type="button" data-press aria-pressed="true">Ana (você)</button>
-        <button type="button" data-press>Mel · cachorra</button>
-        <button type="button" data-press>Bidu · gato</button>
-      </div>
+      <label class="field"><span>Para quem é a consulta</span><select aria-label="Para quem é a consulta"><option selected>Ana (você)</option><option>Mel · cachorra</option><option>Bidu · gato</option></select></label>
       <div class="actions">
         <button class="quiet" type="button" data-go="pet-novo">Cadastrar outro animal</button>
       </div>
       <div class="cal" data-dots="26,27,30" data-sel="26" role="group" aria-label="Escolher o dia"></div>
-      <div class="slots" role="group" aria-label="Horário">
-        <button type="button" data-press>08:00</button>
-        <button type="button" data-press>09:40</button>
-        <button type="button" disabled>10:00</button>
-        <button type="button" data-press>13:20</button>
-        <button type="button" data-press aria-pressed="true">16:30</button>
-        <button type="button" disabled>18:00</button>
-      </div>
+      <label class="field"><span>Horário</span><select aria-label="Horário da consulta"><option>08:00</option><option>09:40</option><option disabled>10:00 — ocupado</option><option>13:20</option><option selected>16:30</option><option disabled>18:00 — ocupado</option></select></label>
       <div class="item doc-card">
         <span class="avatar"><img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Foto da Dra. Marina Alves"></span>
         <div class="who">
@@ -218,9 +200,7 @@ RemYou.mount({
       </div>
       <div class="item"><h3>Anotação da profissional</h3><p>Manter a losartana no horário e medir a pressão amanhã.</p></div>
       <h2 class="sec">Como foi</h2>
-      <div class="stars" role="group" aria-label="Avaliar a profissional">
-        <button type="button" data-press>1</button><button type="button" data-press>2</button><button type="button" data-press>3</button><button type="button" data-press>4</button><button type="button" data-press aria-pressed="true">5</button>
-      </div>
+      <label class="field"><span>Sua nota</span><select aria-label="Avaliar a profissional"><option selected>5 · Excelente</option><option>4 · Muito boa</option><option>3 · Boa</option><option>2 · Ruim</option><option>1 · Péssima</option></select></label>
       <div class="actions">
         <button class="secondary" type="button" data-go="video">Abrir vídeo da consulta</button>
         <button class="primary" type="button" data-go="historico">Enviar avaliação</button>

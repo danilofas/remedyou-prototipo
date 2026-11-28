@@ -159,14 +159,9 @@ RemYou.mount({
       </div>` },
     { id: "concluir", group: "Atendimento", title: "Concluir", heading: "Concluir", back: "atendimento", tab: "abertos", html: `
       <label class="field"><span>Recomendação</span><textarea>Retorno em 7 dias para rever a pressão.</textarea></label>
-      <div class="choice">
-        <button type="button" data-press aria-pressed="true">Concluir agora</button>
-        <button type="button" data-press>Agendar retorno</button>
-      </div>
+      <label class="field"><span>Ao concluir</span><select aria-label="O que fazer ao concluir"><option selected>Concluir agora</option><option>Agendar retorno</option></select></label>
       <p class="kicker">Avaliação do paciente, de 1 a 5.</p>
-      <div class="stars" role="group" aria-label="Avaliar o paciente">
-        <button type="button" data-press>1</button><button type="button" data-press>2</button><button type="button" data-press>3</button><button type="button" data-press>4</button><button type="button" data-press aria-pressed="true">5</button>
-      </div>
+      <label class="field"><span>Nota</span><select aria-label="Avaliar o paciente"><option selected>5 · Excelente</option><option>4 · Muito boa</option><option>3 · Boa</option><option>2 · Ruim</option><option>1 · Péssima</option></select></label>
       <div class="actions">
         <button class="primary" type="button" data-go="alertas" data-save="Salvando…" data-done="Alerta montado ✓" data-confirm='{"t":"Concluir a consulta?","d":"A anotação, a recomendação e os alertas ficam registrados para a Ana.","ok":"Concluir consulta","no":"Voltar"}'>Salvar e montar alertas</button>
       </div>` },
