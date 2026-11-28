@@ -85,8 +85,6 @@ RemYou.mount({
         <p class="kicker">Quem está esperando a conferência do conselho. O botão Aprovar abre a conferência com todos os dados.</p>
         <div class="tools">
           <label class="field"><span>Buscar</span><input placeholder="Nome, conselho ou estado" aria-label="Buscar pendência"></label>
-          <button class="secondary" type="button" data-go="arquivo">Exportar Excel</button>
-          <button class="secondary" type="button" data-go="arquivo">Exportar PDF</button>
         </div>
         <h2 class="sec">Aguardando conferência · 1</h2>
         <div class="table-card">
@@ -157,14 +155,7 @@ RemYou.mount({
       <div class="deskmain">
         <div class="tools">
           <label class="field"><span>Buscar</span><input placeholder="Nome, conselho ou estado" aria-label="Buscar profissional"></label>
-          <button class="secondary" type="button" data-go="arquivo">Exportar Excel</button>
-          <button class="secondary" type="button" data-go="arquivo">Exportar PDF</button>
-        </div>
-        <div class="chips" role="group" aria-label="Ordenar por">
-          <button type="button" data-press aria-pressed="true">Nome</button>
-          <button type="button" data-press>Tipo</button>
-          <button type="button" data-press>Conselho</button>
-          <button type="button" data-press>Estado</button>
+          <label class="field sort"><span>Ordenar por</span><select aria-label="Ordenar a lista de profissionais"><option selected>Nome</option><option>Tipo</option><option>Conselho</option><option>Estado</option></select></label>
         </div>
         <div class="table-card">
           <table class="grid">
@@ -184,13 +175,7 @@ RemYou.mount({
       <div class="deskmain">
         <div class="tools">
           <label class="field"><span>Buscar</span><input value="Ana" aria-label="Buscar paciente"></label>
-          <button class="secondary" type="button" data-go="arquivo">Exportar Excel</button>
-          <button class="secondary" type="button" data-go="arquivo">Exportar PDF</button>
-        </div>
-        <div class="chips" role="group" aria-label="Ordenar por">
-          <button type="button" data-press aria-pressed="true">Nome</button>
-          <button type="button" data-press>Próxima consulta</button>
-          <button type="button" data-press>Animais</button>
+          <label class="field sort"><span>Ordenar por</span><select aria-label="Ordenar a lista de pacientes"><option selected>Nome</option><option>Próxima consulta</option><option>Animais</option></select></label>
         </div>
         <div class="table-card">
           <table class="grid">
@@ -225,8 +210,7 @@ RemYou.mount({
       <div class="deskmain">
         <div class="tools">
           <label class="field"><span>Buscar</span><input placeholder="Buscar especialidade" aria-label="Buscar especialidade"></label>
-          <button class="secondary" type="button" data-go="arquivo">Exportar Excel</button>
-          <button class="secondary" type="button" data-go="arquivo">Exportar PDF</button>
+          <button class="primary inline" type="button" data-go="nova-especialidade">Incluir</button>
         </div>
         <div class="table-card">
           <table class="grid">
@@ -239,18 +223,14 @@ RemYou.mount({
             </tbody>
           </table>
         </div>
-        <label class="field" style="max-width:420px"><span>Nova especialidade</span><input placeholder="Nome da especialidade"></label>
-        <div class="actions" style="max-width:280px">
-          <button class="primary" type="button" data-go="especialidades" data-save="Guardando…" data-done="Exemplo guardado ✓">Guardar exemplo</button>
-        </div>
+        <p class="kicker">O botão Incluir abre o formulário da especialidade nova.</p>
       </div>` },
     { id: "tipos", group: "Painel", title: "Tipos de profissional", html: `
       <div class="deskhead"><strong>Tipos</strong><span>O que o profissional escolhe ao se cadastrar</span></div>
       <div class="deskmain">
         <div class="tools">
           <label class="field"><span>Buscar</span><input placeholder="Nome do tipo ou conselho" aria-label="Buscar tipo"></label>
-          <button class="secondary" type="button" data-go="arquivo">Exportar Excel</button>
-          <button class="secondary" type="button" data-go="arquivo">Exportar PDF</button>
+          <button class="primary inline" type="button" data-go="novo-tipo">Incluir</button>
         </div>
         <div class="table-card">
           <table class="grid">
@@ -263,10 +243,7 @@ RemYou.mount({
             </tbody>
           </table>
         </div>
-        <label class="field" style="max-width:420px"><span>Novo tipo</span><input placeholder="Nome do tipo"></label>
-        <div class="actions" style="max-width:280px">
-          <button class="primary" type="button" data-go="tipos" data-save="Guardando…" data-done="Exemplo guardado ✓">Guardar exemplo</button>
-        </div>
+        <p class="kicker">O botão Incluir abre o formulário do tipo novo.</p>
       </div>` },
     { id: "financeiro", group: "Painel", title: "Financeiro", html: `
       <div class="deskhead"><strong>Financeiro</strong><span>Assinaturas e consultas · valores de exemplo</span></div>
@@ -279,8 +256,6 @@ RemYou.mount({
         </div>
         <div class="tools">
           <label class="field"><span>Buscar</span><input placeholder="Paciente ou profissional" aria-label="Buscar lançamento"></label>
-          <button class="secondary" type="button" data-go="arquivo">Exportar Excel</button>
-          <button class="secondary" type="button" data-go="arquivo">Exportar PDF</button>
         </div>
         <div class="table-card">
           <table class="grid">
@@ -299,29 +274,23 @@ RemYou.mount({
       <div class="deskmain">
         <div class="tools">
           <label class="field"><span>Buscar</span><input placeholder="Pessoa ou pedido" aria-label="Buscar pedido de suporte"></label>
-          <button class="secondary" type="button" data-go="arquivo">Exportar Excel</button>
-          <button class="secondary" type="button" data-go="arquivo">Exportar PDF</button>
         </div>
         <div class="table-card">
           <table class="grid">
-            <thead><tr><th>Pessoa</th><th>Pedido</th><th>Recebido</th></tr></thead>
+            <thead><tr><th>Pessoa</th><th>Pedido</th><th>Recebido</th><th>Ação</th></tr></thead>
             <tbody>
-              <tr data-go="suporte" aria-label="Abrir o pedido de Ana Lima"><td>Ana Lima</td><td>Não consigo achar o horário da losartana.</td><td><span class="badge soft">Hoje</span></td></tr>
+              <tr data-go="resposta-suporte" aria-label="Responder o pedido de Ana Lima"><td>Ana Lima</td><td>Não consigo achar o horário da losartana.</td><td><span class="badge soft">Hoje</span></td><td><button class="primary inline" type="button" data-go="resposta-suporte">Responder</button></td></tr>
             </tbody>
           </table>
         </div>
-        <label class="field" style="max-width:560px"><span>Resposta</span><textarea>O horário está em Remédios, no calendário das 08:00.</textarea></label>
-        <div class="actions" style="max-width:280px">
-          <button class="primary" type="button" data-go="inicio" data-save="Enviando…" data-done="Resposta enviada ✓">Enviar resposta de exemplo</button>
-        </div>
+        <p class="kicker">O botão Responder abre o formulário da resposta.</p>
       </div>` },
     { id: "equipe", group: "Painel", title: "Equipe e acessos", html: `
       <div class="deskhead"><strong>Equipe</strong><span>Quem entra no painel e o que pode fazer</span></div>
       <div class="deskmain">
         <div class="tools">
           <label class="field"><span>Buscar</span><input placeholder="Nome ou e-mail" aria-label="Buscar pessoa da equipe"></label>
-          <button class="secondary" type="button" data-go="arquivo">Exportar Excel</button>
-          <button class="secondary" type="button" data-go="arquivo">Exportar PDF</button>
+          <button class="primary inline" type="button" data-go="novo-acesso">Incluir acesso</button>
         </div>
         <div class="table-card">
           <table class="grid">
@@ -332,17 +301,7 @@ RemYou.mount({
             </tbody>
           </table>
         </div>
-        <h2 class="sec">Novo acesso</h2>
-        <div class="split" style="max-width:640px">
-          <label class="field"><span>Nome</span><input placeholder="Nome da pessoa"></label>
-          <label class="field"><span>E-mail</span><input type="email" placeholder="email@remedyou.com"><small class="hint">Se errar, dá para corrigir depois.</small></label>
-        </div>
-        <label class="check"><input type="checkbox" checked> Pode aprovar profissional</label>
-        <label class="check"><input type="checkbox"> Pode ver o financeiro</label>
-        <div class="actions" style="max-width:280px">
-          <button class="primary" type="button" data-go="equipe" data-save="Guardando…" data-done="Acesso criado ✓">Guardar acesso de exemplo</button>
-        </div>
-        <p class="kicker">O que cada acesso vê no menu fica na tela Permissões, logo ao lado desta.</p>
+        <p class="kicker">O botão Incluir acesso abre o formulário do acesso novo. O que cada acesso vê no menu fica na tela Permissões.</p>
       </div>` },
     { id: "permissoes", group: "Painel", title: "Permissões de menu", html: `
       <div class="deskhead"><strong>Permissões de menu</strong><span>O que cada acesso vê no menu do lado</span></div>
@@ -369,12 +328,51 @@ RemYou.mount({
           <button class="primary" type="button" data-go="permissoes" data-save="Guardando…" data-done="Permissões guardadas ✓">Guardar exemplo</button>
         </div>
       </div>` },
-    { id: "arquivo", nav: "profissionais", group: "Painel", title: "Arquivo de exemplo", html: `
-      <div class="deskhead"><strong>Exportar</strong><span>Excel e PDF</span></div>
+    { id: "nova-especialidade", nav: "especialidades", group: "Painel", title: "Nova especialidade", html: `
+      <div class="deskhead"><strong>Nova especialidade</strong><span>Formulário de cadastro</span></div>
       <div class="deskmain">
-        <p class="note">O botão existe em todas as listas. Neste protótipo o arquivo não é gerado de verdade.</p>
-        <div class="actions" style="max-width:280px">
-          <button class="secondary" type="button" data-go="profissionais">Voltar à lista</button>
+        <p class="kicker">O nome aparece no cadastro do profissional e na busca de quem marca consulta.</p>
+        <label class="field" style="max-width:420px"><span>Nome da especialidade</span><input placeholder="Ex.: Fonoaudiologia"></label>
+        <label class="field" style="max-width:420px"><span>Visibilidade</span><select><option selected>Visível no aplicativo</option><option>Oculta por enquanto</option></select></label>
+        <div class="actions pair">
+          <button class="primary" type="button" data-go="especialidades" data-save="Guardando…" data-done="Especialidade guardada ✓">Guardar especialidade</button>
+          <button class="secondary" type="button" data-go="especialidades">Voltar à lista</button>
+        </div>
+      </div>` },
+    { id: "novo-tipo", nav: "tipos", group: "Painel", title: "Novo tipo de profissional", html: `
+      <div class="deskhead"><strong>Novo tipo</strong><span>Formulário de cadastro</span></div>
+      <div class="deskmain">
+        <p class="kicker">O tipo define o conselho que a equipe confere no cadastro do profissional.</p>
+        <label class="field" style="max-width:420px"><span>Nome do tipo</span><input placeholder="Ex.: Fonoaudióloga"></label>
+        <label class="field" style="max-width:420px"><span>Conselho</span><select><option selected>CRM</option><option>CRN</option><option>CRP</option><option>CRMV</option><option>CRO</option><option>CREFITO</option></select></label>
+        <div class="actions pair">
+          <button class="primary" type="button" data-go="tipos" data-save="Guardando…" data-done="Tipo guardado ✓">Guardar tipo</button>
+          <button class="secondary" type="button" data-go="tipos">Voltar à lista</button>
+        </div>
+      </div>` },
+    { id: "resposta-suporte", nav: "suporte", group: "Painel", title: "Responder pedido", html: `
+      <div class="deskhead"><strong>Responder</strong><span>Pedido de Ana Lima</span></div>
+      <div class="deskmain">
+        <p class="kicker">Pedido recebido hoje: "Não consigo achar o horário da losartana."</p>
+        <label class="field" style="max-width:560px"><span>Resposta</span><textarea>O horário está em Remédios, no calendário das 08:00.</textarea></label>
+        <div class="actions pair">
+          <button class="primary" type="button" data-go="suporte" data-save="Enviando…" data-done="Resposta enviada ✓">Enviar resposta</button>
+          <button class="secondary" type="button" data-go="suporte">Voltar à lista</button>
+        </div>
+      </div>` },
+    { id: "novo-acesso", nav: "equipe", group: "Painel", title: "Novo acesso", html: `
+      <div class="deskhead"><strong>Novo acesso</strong><span>Formulário de acesso ao painel</span></div>
+      <div class="deskmain">
+        <p class="kicker">A pessoa nova recebe o convite por e-mail. O que ela vê no menu fica na tela Permissões.</p>
+        <div class="split" style="max-width:640px">
+          <label class="field"><span>Nome</span><input placeholder="Nome da pessoa"></label>
+          <label class="field"><span>E-mail</span><input type="email" placeholder="email@remedyou.com"><small class="hint">Se errar, dá para corrigir depois.</small></label>
+        </div>
+        <label class="check"><input type="checkbox" checked> Pode aprovar profissional</label>
+        <label class="check"><input type="checkbox"> Pode ver o financeiro</label>
+        <div class="actions pair">
+          <button class="primary" type="button" data-go="equipe" data-save="Guardando…" data-done="Acesso criado ✓">Guardar acesso</button>
+          <button class="secondary" type="button" data-go="equipe">Voltar à lista</button>
         </div>
       </div>` }
   ]
