@@ -85,6 +85,8 @@ RemYou.mount({
         <p class="kicker">Quem está esperando a conferência do conselho. O botão Aprovar abre a conferência com todos os dados.</p>
         <div class="tools">
           <label class="field"><span>Buscar</span><input placeholder="Nome, conselho ou estado" aria-label="Buscar pendência"></label>
+          <button class="secondary inline" type="button" data-go="pendencias" data-save="Gerando…" data-done="Excel exportado (exemplo) ✓">Exportar Excel</button>
+          <button class="secondary inline" type="button" data-go="pendencias" data-save="Gerando…" data-done="PDF exportado (exemplo) ✓">Exportar PDF</button>
         </div>
         <h2 class="sec">Aguardando conferência · 1</h2>
         <div class="table-card">
@@ -156,6 +158,8 @@ RemYou.mount({
         <div class="tools">
           <label class="field"><span>Buscar</span><input placeholder="Nome, conselho ou estado" aria-label="Buscar profissional"></label>
           <label class="field sort"><span>Ordenar por</span><select aria-label="Ordenar a lista de profissionais"><option selected>Nome</option><option>Tipo</option><option>Conselho</option><option>Estado</option></select></label>
+          <button class="secondary inline" type="button" data-go="profissionais" data-save="Gerando…" data-done="Excel exportado (exemplo) ✓">Exportar Excel</button>
+          <button class="secondary inline" type="button" data-go="profissionais" data-save="Gerando…" data-done="PDF exportado (exemplo) ✓">Exportar PDF</button>
         </div>
         <div class="table-card">
           <table class="grid">
@@ -176,6 +180,8 @@ RemYou.mount({
         <div class="tools">
           <label class="field"><span>Buscar</span><input value="Ana" aria-label="Buscar paciente"></label>
           <label class="field sort"><span>Ordenar por</span><select aria-label="Ordenar a lista de pacientes"><option selected>Nome</option><option>Próxima consulta</option><option>Animais</option></select></label>
+          <button class="secondary inline" type="button" data-go="pacientes" data-save="Gerando…" data-done="Excel exportado (exemplo) ✓">Exportar Excel</button>
+          <button class="secondary inline" type="button" data-go="pacientes" data-save="Gerando…" data-done="PDF exportado (exemplo) ✓">Exportar PDF</button>
         </div>
         <div class="table-card">
           <table class="grid">
@@ -211,6 +217,8 @@ RemYou.mount({
         <div class="tools">
           <label class="field"><span>Buscar</span><input placeholder="Buscar especialidade" aria-label="Buscar especialidade"></label>
           <button class="primary inline" type="button" data-go="nova-especialidade">Incluir</button>
+          <button class="secondary inline" type="button" data-go="especialidades" data-save="Gerando…" data-done="Excel exportado (exemplo) ✓">Exportar Excel</button>
+          <button class="secondary inline" type="button" data-go="especialidades" data-save="Gerando…" data-done="PDF exportado (exemplo) ✓">Exportar PDF</button>
         </div>
         <div class="table-card">
           <table class="grid">
@@ -231,6 +239,8 @@ RemYou.mount({
         <div class="tools">
           <label class="field"><span>Buscar</span><input placeholder="Nome do tipo ou conselho" aria-label="Buscar tipo"></label>
           <button class="primary inline" type="button" data-go="novo-tipo">Incluir</button>
+          <button class="secondary inline" type="button" data-go="tipos" data-save="Gerando…" data-done="Excel exportado (exemplo) ✓">Exportar Excel</button>
+          <button class="secondary inline" type="button" data-go="tipos" data-save="Gerando…" data-done="PDF exportado (exemplo) ✓">Exportar PDF</button>
         </div>
         <div class="table-card">
           <table class="grid">
@@ -256,6 +266,8 @@ RemYou.mount({
         </div>
         <div class="tools">
           <label class="field"><span>Buscar</span><input placeholder="Paciente ou profissional" aria-label="Buscar lançamento"></label>
+          <button class="secondary inline" type="button" data-go="financeiro" data-save="Gerando…" data-done="Excel exportado (exemplo) ✓">Exportar Excel</button>
+          <button class="secondary inline" type="button" data-go="financeiro" data-save="Gerando…" data-done="PDF exportado (exemplo) ✓">Exportar PDF</button>
         </div>
         <div class="table-card">
           <table class="grid">
@@ -274,6 +286,8 @@ RemYou.mount({
       <div class="deskmain">
         <div class="tools">
           <label class="field"><span>Buscar</span><input placeholder="Pessoa ou pedido" aria-label="Buscar pedido de suporte"></label>
+          <button class="secondary inline" type="button" data-go="suporte" data-save="Gerando…" data-done="Excel exportado (exemplo) ✓">Exportar Excel</button>
+          <button class="secondary inline" type="button" data-go="suporte" data-save="Gerando…" data-done="PDF exportado (exemplo) ✓">Exportar PDF</button>
         </div>
         <div class="table-card">
           <table class="grid">
@@ -291,41 +305,63 @@ RemYou.mount({
         <div class="tools">
           <label class="field"><span>Buscar</span><input placeholder="Nome ou e-mail" aria-label="Buscar pessoa da equipe"></label>
           <button class="primary inline" type="button" data-go="novo-acesso">Incluir acesso</button>
+          <button class="secondary inline" type="button" data-go="equipe" data-save="Gerando…" data-done="Excel exportado (exemplo) ✓">Exportar Excel</button>
+          <button class="secondary inline" type="button" data-go="equipe" data-save="Gerando…" data-done="PDF exportado (exemplo) ✓">Exportar PDF</button>
         </div>
         <div class="table-card">
           <table class="grid">
-            <thead><tr><th>Pessoa</th><th>E-mail</th><th>Pode fazer</th></tr></thead>
+            <thead><tr><th>Pessoa</th><th>E-mail</th><th>Grupo de permissões</th></tr></thead>
             <tbody>
-              <tr><td>Clara Mendes</td><td>equipe@remedyou.com</td><td>Aprovar e bloquear</td></tr>
-              <tr><td>Rui Santos</td><td>rui@remedyou.com</td><td>Só consulta listas</td></tr>
+              <tr data-go="novo-acesso" aria-label="Abrir o acesso de Clara Mendes"><td>Clara Mendes</td><td>equipe@remedyou.com</td><td>Coordenação</td></tr>
+              <tr data-go="novo-acesso" aria-label="Abrir o acesso de Rui Santos"><td>Rui Santos</td><td>rui@remedyou.com</td><td>Recepção</td></tr>
             </tbody>
           </table>
         </div>
-        <p class="kicker">O botão Incluir acesso abre o formulário do acesso novo. O que cada acesso vê no menu fica na tela Permissões.</p>
+        <p class="kicker">O grupo de permissões é que diz o que cada acesso vê no menu. Os grupos ficam na tela Permissões, e o botão Incluir acesso abre o formulário do acesso novo.</p>
       </div>` },
     { id: "permissoes", group: "Painel", title: "Permissões de menu", html: `
-      <div class="deskhead"><strong>Permissões de menu</strong><span>O que cada acesso vê no menu do lado</span></div>
+      <div class="deskhead"><strong>Permissões</strong><span>Grupos de acesso do painel</span></div>
       <div class="deskmain">
-        <p class="kicker">Cada pessoa da equipe vê só os menus marcados aqui. Desmarcou, o menu some para ela no próximo acesso. Exemplo com três acessos.</p>
+        <p class="kicker">Primeiro cria o grupo de permissões com o nome dele e os menus que libera. Depois associa o grupo ao acesso, na tela Equipe. Desmarcou um menu no grupo, ele some para quem usa esse grupo no próximo acesso.</p>
+        <div class="tools">
+          <label class="field"><span>Buscar</span><input placeholder="Buscar grupo de permissões" aria-label="Buscar grupo de permissões"></label>
+          <button class="primary inline" type="button" data-go="novo-grupo">Incluir grupo</button>
+          <button class="secondary inline" type="button" data-go="permissoes" data-save="Gerando…" data-done="Excel exportado (exemplo) ✓">Exportar Excel</button>
+          <button class="secondary inline" type="button" data-go="permissoes" data-save="Gerando…" data-done="PDF exportado (exemplo) ✓">Exportar PDF</button>
+        </div>
         <div class="table-card">
-          <table class="perm-matrix">
-            <thead><tr><th>Menu</th><th>Clara · coordenação</th><th>Rui · recepção</th><th>Sandra · financeiro</th></tr></thead>
+          <table class="grid">
+            <thead><tr><th>Grupo de permissões</th><th>Menus que o grupo libera</th></tr></thead>
             <tbody>
-              <tr><td>Início</td><td><input type="checkbox" checked aria-label="Clara vê Início"></td><td><input type="checkbox" checked aria-label="Rui vê Início"></td><td><input type="checkbox" checked aria-label="Sandra vê Início"></td></tr>
-              <tr><td>Aprovar</td><td><input type="checkbox" checked aria-label="Clara vê Aprovar"></td><td><input type="checkbox" aria-label="Rui vê Aprovar"></td><td><input type="checkbox" aria-label="Sandra vê Aprovar"></td></tr>
-              <tr><td>Profissionais</td><td><input type="checkbox" checked aria-label="Clara vê Profissionais"></td><td><input type="checkbox" checked aria-label="Rui vê Profissionais"></td><td><input type="checkbox" aria-label="Sandra vê Profissionais"></td></tr>
-              <tr><td>Pacientes</td><td><input type="checkbox" checked aria-label="Clara vê Pacientes"></td><td><input type="checkbox" checked aria-label="Rui vê Pacientes"></td><td><input type="checkbox" aria-label="Sandra vê Pacientes"></td></tr>
-              <tr><td>Especialidades</td><td><input type="checkbox" checked aria-label="Clara vê Especialidades"></td><td><input type="checkbox" checked aria-label="Rui vê Especialidades"></td><td><input type="checkbox" aria-label="Sandra vê Especialidades"></td></tr>
-              <tr><td>Tipos</td><td><input type="checkbox" checked aria-label="Clara vê Tipos"></td><td><input type="checkbox" aria-label="Rui vê Tipos"></td><td><input type="checkbox" aria-label="Sandra vê Tipos"></td></tr>
-              <tr><td>Financeiro</td><td><input type="checkbox" checked aria-label="Clara vê Financeiro"></td><td><input type="checkbox" aria-label="Rui vê Financeiro"></td><td><input type="checkbox" checked aria-label="Sandra vê Financeiro"></td></tr>
-              <tr><td>Suporte</td><td><input type="checkbox" checked aria-label="Clara vê Suporte"></td><td><input type="checkbox" aria-label="Rui vê Suporte"></td><td><input type="checkbox" checked aria-label="Sandra vê Suporte"></td></tr>
-              <tr><td>Equipe</td><td><input type="checkbox" checked aria-label="Clara vê Equipe"></td><td><input type="checkbox" aria-label="Rui vê Equipe"></td><td><input type="checkbox" aria-label="Sandra vê Equipe"></td></tr>
-              <tr><td>Permissões</td><td><input type="checkbox" checked aria-label="Clara vê Permissões"></td><td><input type="checkbox" aria-label="Rui vê Permissões"></td><td><input type="checkbox" aria-label="Sandra vê Permissões"></td></tr>
+              <tr data-go="novo-grupo" aria-label="Abrir o grupo Coordenação"><td>Coordenação</td><td>Todos os menus</td></tr>
+              <tr data-go="novo-grupo" aria-label="Abrir o grupo Recepção"><td>Recepção</td><td>Início · Profissionais · Pacientes · Especialidades · Tipos</td></tr>
+              <tr data-go="novo-grupo" aria-label="Abrir o grupo Financeiro"><td>Financeiro</td><td>Início · Financeiro · Suporte</td></tr>
             </tbody>
           </table>
         </div>
-        <div class="actions" style="max-width:280px">
-          <button class="primary" type="button" data-go="permissoes" data-save="Guardando…" data-done="Permissões guardadas ✓">Guardar exemplo</button>
+        <p class="kicker">Toque no grupo para ajustar os menus dele. O botão Incluir grupo abre o formulário do grupo novo.</p>
+      </div>` },
+    { id: "novo-grupo", nav: "permissoes", group: "Painel", title: "Novo grupo de permissões", html: `
+      <div class="deskhead"><strong>Novo grupo de permissões</strong><span>Formulário do grupo</span></div>
+      <div class="deskmain">
+        <p class="kicker">Dê o nome do grupo e marque os menus que ele libera. O grupo fica disponível para associar aos acessos, na tela Equipe.</p>
+        <label class="field" style="max-width:420px"><span>Nome do grupo de permissões</span><input placeholder="Ex.: Coordenação"></label>
+        <h2 class="sec">Menus que este grupo libera</h2>
+        <div class="checks">
+          <label class="check"><input type="checkbox" checked> Início</label>
+          <label class="check"><input type="checkbox" checked> Aprovar</label>
+          <label class="check"><input type="checkbox" checked> Profissionais</label>
+          <label class="check"><input type="checkbox" checked> Pacientes</label>
+          <label class="check"><input type="checkbox" checked> Especialidades</label>
+          <label class="check"><input type="checkbox" checked> Tipos</label>
+          <label class="check"><input type="checkbox" checked> Financeiro</label>
+          <label class="check"><input type="checkbox" checked> Suporte</label>
+          <label class="check"><input type="checkbox" checked> Equipe</label>
+          <label class="check"><input type="checkbox" checked> Permissões</label>
+        </div>
+        <div class="actions pair">
+          <button class="primary" type="button" data-go="permissoes" data-save="Guardando…" data-done="Grupo guardado ✓">Guardar grupo</button>
+          <button class="secondary" type="button" data-go="permissoes">Voltar à lista</button>
         </div>
       </div>` },
     { id: "nova-especialidade", nav: "especialidades", group: "Painel", title: "Nova especialidade", html: `
@@ -363,13 +399,12 @@ RemYou.mount({
     { id: "novo-acesso", nav: "equipe", group: "Painel", title: "Novo acesso", html: `
       <div class="deskhead"><strong>Novo acesso</strong><span>Formulário de acesso ao painel</span></div>
       <div class="deskmain">
-        <p class="kicker">A pessoa nova recebe o convite por e-mail. O que ela vê no menu fica na tela Permissões.</p>
+        <p class="kicker">A pessoa nova recebe o convite por e-mail. O que ela vê no menu vem do grupo de permissões escolhido aqui.</p>
         <div class="split" style="max-width:640px">
           <label class="field"><span>Nome</span><input placeholder="Nome da pessoa"></label>
           <label class="field"><span>E-mail</span><input type="email" placeholder="email@remedyou.com"><small class="hint">Se errar, dá para corrigir depois.</small></label>
         </div>
-        <label class="check"><input type="checkbox" checked> Pode aprovar profissional</label>
-        <label class="check"><input type="checkbox"> Pode ver o financeiro</label>
+        <label class="field" style="max-width:420px"><span>Grupo de permissões</span><select aria-label="Grupo de permissões do acesso"><option selected>Coordenação</option><option>Recepção</option><option>Financeiro</option></select><small class="hint">Os grupos ficam na tela Permissões.</small></label>
         <div class="actions pair">
           <button class="primary" type="button" data-go="equipe" data-save="Guardando…" data-done="Acesso criado ✓">Guardar acesso</button>
           <button class="secondary" type="button" data-go="equipe">Voltar à lista</button>

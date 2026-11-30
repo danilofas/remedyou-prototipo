@@ -63,8 +63,17 @@ RemYou.mount({
       <p class="kicker">Toque na consulta para abrir o atendimento.</p>
       <div class="item tap" data-go="atendimento" aria-label="Abrir o atendimento das 16:30"><h3>16:30 · Ana Lima</h3><p>Consulta clínica · a realizar</p></div>
       <div class="item tap" data-go="atendimento-pet" aria-label="Abrir o atendimento da Mel"><h3>Amanhã, 10:00 · Mel</h3><p>Consulta veterinária · cachorra de Ana Lima · a realizar</p></div>
+      <h2 class="sec">Informativos</h2>
+      <div class="item tap" data-go="informativos" aria-label="Abrir os informativos"><h3>Calor e hidratação</h3><p>Orientação da equipe · hoje</p></div>
       <div class="actions">
         <button class="secondary" type="button" data-go="agenda">Ajustar agenda e preços</button>
+        <button class="quiet" type="button" data-go="informativos">Ver informativos</button>
+      </div>` },
+    { id: "informativos", group: "Dia a dia", title: "Informativos", heading: "Informativos", back: "inicio", tab: "inicio", html: `
+      <div class="item"><h3>Calor e hidratação</h3><p>Orientação da equipe · hoje</p></div>
+      <div class="item"><h3>Novidade em tratamento</h3><p>Nota curta · ontem</p></div>
+      <div class="actions">
+        <button class="secondary" type="button" data-go="inicio">Voltar ao início</button>
       </div>` },
     { id: "agenda", group: "Dia a dia", title: "Agenda e preços", heading: "Agenda", tab: "agenda", html: `
       <div class="cal" data-dots="26,27,30" data-sel="26" role="group" aria-label="Dias de atendimento"></div>
