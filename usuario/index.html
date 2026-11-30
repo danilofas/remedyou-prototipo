@@ -16,10 +16,8 @@ RemYou.mount({
   tabs: [
     { id: "inicio", label: "Início", icon: "home" },
     { id: "buscar", label: "Buscar", icon: "search" },
-    { id: "pets", label: "Animais", icon: "paw" },
-    { id: "familia", label: "Família", icon: "users" },
     { id: "historico", label: "Agenda", icon: "calendar" },
-    { id: "medicacoes", label: "Remédios", icon: "pill" },
+    { id: "chat", label: "Conversas", icon: "chat" },
     { id: "perfil", label: "Perfil", icon: "user" }
   ],
   screens: [
@@ -82,11 +80,16 @@ RemYou.mount({
         <div class="between"><h3>Bidu · gato</h3><span class="badge soft">2 anos</span></div>
         <p>Siamês · porte pequeno</p>
       </div>
+      <h2 class="sec">Minha família</h2>
+      <div class="item tap" data-go="familiar" aria-label="Abrir a ficha do Pedro">
+        <div class="between"><h3>Pedro Lima · filho</h3><span class="badge soft">9 anos</span></div>
+        <p>Atendido pelo seu cadastro · sem login próprio</p>
+      </div>
       <div class="actions">
         <button class="secondary" type="button" data-go="pets">Ver meus animais</button>
         <button class="secondary" type="button" data-go="familia">Ver minha família</button>
       </div>` },
-    { id: "pets", group: "Animais", title: "Meus animais", heading: "Animais", tab: "pets", html: `
+    { id: "pets", group: "Animais", title: "Meus animais", heading: "Animais", tab: "inicio", html: `
       <p class="kicker">Os animais ficam aqui. Na hora de agendar, você escolhe se a consulta é sua ou de um deles. Toque no card para abrir a ficha.</p>
       <div class="item tap" data-go="pet" aria-label="Abrir a ficha da Mel">
         <div class="between"><h3>Mel · cachorra</h3><span class="badge soft">4 anos</span></div>
@@ -99,7 +102,7 @@ RemYou.mount({
       <div class="actions">
         <button class="primary" type="button" data-go="pet-novo">Cadastrar animal</button>
       </div>` },
-    { id: "pet-novo", group: "Animais", title: "Cadastrar animal", heading: "Novo animal", back: "pets", tab: "pets", html: `
+    { id: "pet-novo", group: "Animais", title: "Cadastrar animal", heading: "Novo animal", back: "pets", tab: "inicio", html: `
       <p class="kicker">Cadastro rápido. Depois de cada consulta, o histórico fica guardado com o animal.</p>
       <label class="field"><span>Nome</span><input value="Luna"><small class="hint">Pode ser apelido também.</small></label>
       <div class="split">
@@ -114,7 +117,7 @@ RemYou.mount({
       <div class="actions">
         <button class="primary" type="button" data-go="pets" data-save="Salvando…" data-done="Animal salvo ✓">Salvar animal</button>
       </div>` },
-    { id: "pet", group: "Animais", title: "Ficha do animal", heading: "Mel", back: "pets", tab: "pets", html: `
+    { id: "pet", group: "Animais", title: "Ficha do animal", heading: "Mel", back: "pets", tab: "inicio", html: `
       <p class="kicker">Tudo o que a profissional vê na consulta da Mel.</p>
       <div class="item"><h3>Cachorra · SRD</h3><p>Porte médio · 12 kg · 4 anos · vacinas em dia</p></div>
       <h2 class="sec">Consultas da Mel</h2>
@@ -135,7 +138,7 @@ RemYou.mount({
       <div class="actions">
         <button class="primary" type="button" data-go="agendar">Agendar consulta para Mel</button>
       </div>` },
-    { id: "familia", group: "Família", title: "Minha família", heading: "Família", tab: "familia", html: `
+    { id: "familia", group: "Família", title: "Minha família", heading: "Família", tab: "inicio", html: `
       <p class="kicker">Pessoas atendidas por você, sem o aplicativo delas: um filho, sua mãe ou outra pessoa da família. Toque no card para abrir a ficha.</p>
       <div class="item tap" data-go="familiar" aria-label="Abrir a ficha do Pedro">
         <div class="between"><h3>Pedro Lima · filho</h3><span class="badge soft">9 anos</span></div>
@@ -148,7 +151,7 @@ RemYou.mount({
       <div class="actions">
         <button class="primary" type="button" data-go="familiar-novo">Cadastrar pessoa</button>
       </div>` },
-    { id: "familiar-novo", group: "Família", title: "Cadastrar pessoa", heading: "Nova pessoa", back: "familia", tab: "familia", html: `
+    { id: "familiar-novo", group: "Família", title: "Cadastrar pessoa", heading: "Nova pessoa", back: "familia", tab: "inicio", html: `
       <p class="kicker">Para quem não tem o próprio usuário — por exemplo, um filho. A consulta aparece no seu aplicativo e na agenda do profissional, e quem paga é você.</p>
       <label class="field"><span>Nome</span><input value="Pedro Lima"><small class="hint">Como o profissional vai chamar na consulta.</small></label>
       <div class="split">
@@ -159,7 +162,7 @@ RemYou.mount({
       <div class="actions">
         <button class="primary" type="button" data-go="familia" data-save="Salvando…" data-done="Pessoa cadastrada ✓">Salvar pessoa</button>
       </div>` },
-    { id: "familiar", group: "Família", title: "Ficha do familiar", heading: "Pedro", back: "familia", tab: "familia", html: `
+    { id: "familiar", group: "Família", title: "Ficha do familiar", heading: "Pedro", back: "familia", tab: "inicio", html: `
       <p class="kicker">Tudo o que a profissional vê na consulta do Pedro. O responsável é você, Ana.</p>
       <div class="item"><h3>Pedro Lima · filho de Ana</h3><p>9 anos · sem login próprio · responsável: Ana Lima</p></div>
       <h2 class="sec">Consultas do Pedro</h2>
@@ -250,7 +253,31 @@ RemYou.mount({
       <div class="actions">
         <button class="primary" type="button" data-go="atendimento">Voltar para a conversa</button>
       </div>` },
-    { id: "chat", group: "Dia a dia", title: "Conversa", heading: "Dra. Marina Alves", back: "inicio", tab: "inicio", html: `
+    { id: "conversas", group: "Dia a dia", title: "Conversas", heading: "Conversas", tab: "chat", html: `
+      <p class="kicker">Fale com a profissional sobre consulta, remédio e o cuidado da família.</p>
+      <div class="item tap rowline" data-go="chat" aria-label="Abrir a conversa com a Dra. Marina Alves">
+        <span class="avatar"><img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Foto da Dra. Marina Alves"></span>
+        <div class="grow2">
+          <h3>Dra. Marina Alves</h3>
+          <p>Amanhã pode mandar a foto da receita nova?</p>
+        </div>
+        <span class="badge">1 nova</span>
+      </div>
+      <div class="item tap rowline" data-go="chat" aria-label="Abrir a conversa com a Dra. Renata Mendes">
+        <span class="avatar"><img src="https://randomuser.me/api/portraits/women/90.jpg" alt="Foto da Dra. Renata Mendes"></span>
+        <div class="grow2">
+          <h3>Dra. Renata Mendes</h3>
+          <p>Consulta da Mel confirmada, amanhã às 10:00.</p>
+        </div>
+      </div>
+      <div class="item tap rowline" data-go="chat" aria-label="Abrir a conversa com a Dra. Helena Costa">
+        <span class="avatar"><img src="https://randomuser.me/api/portraits/women/68.jpg" alt="Foto da Dra. Helena Costa"></span>
+        <div class="grow2">
+          <h3>Dra. Helena Costa</h3>
+          <p>Plano do Pedro pronto, veja quando puder.</p>
+        </div>
+      </div>` },
+    { id: "chat", group: "Dia a dia", title: "Conversa", heading: "Dra. Marina Alves", back: "conversas", tab: "chat", html: `
       <div class="item" style="display:flex;align-items:center;gap:12px">
         <span class="avatar"><img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Foto da Dra. Marina Alves"></span>
         <div><h3 style="margin:0;font-size:16px;letter-spacing:-.02em">Dra. Marina Alves</h3><p style="margin:2px 0 0"><span class="badge" style="background:var(--accent-soft);color:var(--accent-ink)">online agora</span> responde em poucos minutos</p></div>
@@ -316,14 +343,14 @@ RemYou.mount({
         <button class="primary" type="button" data-go="buscar">Marcar outra consulta</button>
         <button class="quiet" type="button" data-go="historico" data-save="Cancelando…" data-done="Consulta cancelada (exemplo) ✓" data-confirm='{"t":"Cancelar a consulta de hoje?","d":"Hoje, 16:30 com a Dra. Marina. A vaga volta para a agenda.","ok":"Cancelar consulta","no":"Manter consulta"}'>Cancelar a consulta de hoje</button>
       </div>` },
-    { id: "medicacoes", group: "Cuidado", title: "Remédios", heading: "Remédios", tab: "medicacoes", html: `
+    { id: "medicacoes", group: "Cuidado", title: "Remédios", heading: "Remédios", tab: "inicio", html: `
       <p class="kicker">A lista que o profissional vê na hora da consulta.</p>
       <div class="item tap" data-go="alertas" aria-label="Ver o calendário de horários"><h3>Losartana</h3><p>50 mg · manhã · uso contínuo</p></div>
       <div class="item tap" data-go="alertas" aria-label="Ver o calendário de horários"><h3>Vitamina D</h3><p>1 cápsula · após o almoço</p></div>
       <div class="actions">
         <button class="primary" type="button" data-go="alertas">Ver o calendário de horários</button>
       </div>` },
-    { id: "alertas", group: "Cuidado", title: "Horários", heading: "Horários", back: "medicacoes", tab: "medicacoes", html: `
+    { id: "alertas", group: "Cuidado", title: "Horários", heading: "Horários", back: "medicacoes", tab: "inicio", html: `
       <p class="note">Às 08:00 o aplicativo avisa com som e com um aviso na tela. Isto é uma simulação.</p>
       <div class="cal" data-dots="26,27,28" data-sel="26" role="group" aria-label="Dias com remédio"></div>
       <div class="item"><h3>08:00 · Losartana</h3><p>50 mg</p></div>
@@ -355,6 +382,9 @@ RemYou.mount({
       <div class="item"><h3>Ana Lima</h3><p>Português · avisos ligados · paciente</p></div>
       <div class="between item"><div><h3>Avisos de remédio</h3><p>Som e aviso na tela</p></div><button class="switch" type="button" aria-pressed="true" aria-label="Avisos de remédio ligados"><i></i></button></div>
       <div class="actions">
+        <button class="secondary" type="button" data-go="pets">Meus animais</button>
+        <button class="secondary" type="button" data-go="familia">Minha família</button>
+        <button class="secondary" type="button" data-go="medicacoes">Remédios e avisos</button>
         <button class="secondary" type="button" data-go="financeiro">Ver valores pagos</button>
         <button class="secondary" type="button" data-go="cartao">Cartão salvo</button>
         <button class="secondary" type="button" data-go="suporte">Políticas e suporte</button>
