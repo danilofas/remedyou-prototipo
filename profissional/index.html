@@ -63,6 +63,7 @@ RemYou.mount({
       <p class="kicker">Toque na consulta para abrir o atendimento.</p>
       <div class="item tap" data-go="atendimento" aria-label="Abrir o atendimento das 16:30"><h3>16:30 · Ana Lima</h3><p>Consulta clínica · a realizar</p></div>
       <div class="item tap" data-go="atendimento-pet" aria-label="Abrir o atendimento da Mel"><h3>Amanhã, 10:00 · Mel</h3><p>Consulta veterinária · cachorra de Ana Lima · a realizar</p></div>
+      <div class="item tap" data-go="atendimento-familia" aria-label="Abrir o atendimento do Pedro"><h3>Quinta, 9:00 · Pedro Lima</h3><p>Nutrição · filho de Ana Lima · a realizar</p></div>
       <h2 class="sec">Informativos</h2>
       <div class="item tap" data-go="informativos" aria-label="Abrir os informativos"><h3>Calor e hidratação</h3><p>Orientação da equipe · hoje</p></div>
       <div class="actions">
@@ -104,6 +105,7 @@ RemYou.mount({
       <p class="kicker">Toque na consulta para abrir o atendimento.</p>
       <div class="item tap" data-go="atendimento" aria-label="Começar o atendimento das 16:30"><h3>Hoje, 16:30 · Ana Lima</h3><p>Consulta clínica · vídeo</p></div>
       <div class="item tap" data-go="atendimento-pet" aria-label="Abrir o atendimento da Mel"><h3>Amanhã, 10:00 · Mel</h3><p>Consulta veterinária · cachorra de Ana Lima · vídeo</p></div>
+      <div class="item tap" data-go="atendimento-familia" aria-label="Abrir o atendimento do Pedro"><h3>Quinta, 9:00 · Pedro Lima</h3><p>Consulta de nutrição · filho de Ana Lima · vídeo</p></div>
       <div class="item tap" data-go="atendimento" aria-label="Abrir o retorno das 9:00"><h3>Amanhã, 9:00 · retorno</h3><p>Mesma paciente · conversa</p></div>` },
     { id: "historico", group: "Dia a dia", title: "Já realizados", heading: "Histórico", back: "abertos", tab: "abertos", html: `
       <div class="item tap" data-go="atendimento" aria-label="Abrir a consulta realizada"><h3>12 de outubro · Ana Lima</h3><p>Realizada · retorno sugerido · avaliação 5</p></div>
@@ -137,6 +139,21 @@ RemYou.mount({
         <div class="bubble them">Está bem. Ela come ração leve duas vezes por dia.</div>
       </div>
       <label class="field"><span>Anotação que fica nesta consulta</span><textarea>Manter ração leve. Retorno para vacina em 30 dias.</textarea></label>
+      <div class="actions">
+        <button class="primary" type="button" data-go="concluir">Concluir consulta</button>
+        <button class="secondary" type="button" data-go="abertos">Voltar aos atendimentos</button>
+      </div>` },
+    { id: "atendimento-familia", group: "Atendimento", title: "Atendimento do familiar", heading: "Atendimento", back: "abertos", tab: "abertos", html: `
+      <div class="item" style="display:flex;align-items:center;gap:12px">
+        <span class="avatar"><img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Foto de Pedro Lima"></span>
+        <div><h3 style="margin:0;font-size:16px;letter-spacing:-.02em">Pedro Lima</h3><p style="margin:2px 0 0"><span class="badge" style="background:var(--accent-soft);color:var(--accent-ink)">filho de Ana Lima</span> · consulta de nutrição</p></div>
+      </div>
+      <div class="item"><h3>Responsável</h3><p>Ana Lima · paga a consulta e acompanha pelo próprio aplicativo</p></div>
+      <div class="chat">
+        <div class="bubble me">Ana, o lanche da escola do Pedro já tem trocado?</div>
+        <div class="bubble them">Tem. Trocamos por fruta desde a semana passada.</div>
+      </div>
+      <label class="field"><span>Anotação que fica nesta consulta</span><textarea>Manter a troca do lanche. Retorno em 30 dias.</textarea></label>
       <div class="actions">
         <button class="primary" type="button" data-go="concluir">Concluir consulta</button>
         <button class="secondary" type="button" data-go="abertos">Voltar aos atendimentos</button>

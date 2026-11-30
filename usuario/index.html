@@ -17,6 +17,7 @@ RemYou.mount({
     { id: "inicio", label: "Início", icon: "home" },
     { id: "buscar", label: "Buscar", icon: "search" },
     { id: "pets", label: "Animais", icon: "paw" },
+    { id: "familia", label: "Família", icon: "users" },
     { id: "historico", label: "Agenda", icon: "calendar" },
     { id: "medicacoes", label: "Remédios", icon: "pill" },
     { id: "perfil", label: "Perfil", icon: "user" }
@@ -83,6 +84,7 @@ RemYou.mount({
       </div>
       <div class="actions">
         <button class="secondary" type="button" data-go="pets">Ver meus animais</button>
+        <button class="secondary" type="button" data-go="familia">Ver minha família</button>
       </div>` },
     { id: "pets", group: "Animais", title: "Meus animais", heading: "Animais", tab: "pets", html: `
       <p class="kicker">Os animais ficam aqui. Na hora de agendar, você escolhe se a consulta é sua ou de um deles. Toque no card para abrir a ficha.</p>
@@ -133,6 +135,44 @@ RemYou.mount({
       <div class="actions">
         <button class="primary" type="button" data-go="agendar">Agendar consulta para Mel</button>
       </div>` },
+    { id: "familia", group: "Família", title: "Minha família", heading: "Família", tab: "familia", html: `
+      <p class="kicker">Pessoas atendidas por você, sem o aplicativo delas: um filho, sua mãe ou outra pessoa da família. Toque no card para abrir a ficha.</p>
+      <div class="item tap" data-go="familiar" aria-label="Abrir a ficha do Pedro">
+        <div class="between"><h3>Pedro Lima · filho</h3><span class="badge soft">9 anos</span></div>
+        <p>Atendido pelo seu cadastro · sem login próprio</p>
+      </div>
+      <div class="item tap" data-go="familiar" aria-label="Abrir a ficha da Dona Cida">
+        <div class="between"><h3>Dona Cida · mãe</h3><span class="badge soft">68 anos</span></div>
+        <p>Atendida pelo seu cadastro · sem login próprio</p>
+      </div>
+      <div class="actions">
+        <button class="primary" type="button" data-go="familiar-novo">Cadastrar pessoa</button>
+      </div>` },
+    { id: "familiar-novo", group: "Família", title: "Cadastrar pessoa", heading: "Nova pessoa", back: "familia", tab: "familia", html: `
+      <p class="kicker">Para quem não tem o próprio usuário — por exemplo, um filho. A consulta aparece no seu aplicativo e na agenda do profissional, e quem paga é você.</p>
+      <label class="field"><span>Nome</span><input value="Pedro Lima"><small class="hint">Como o profissional vai chamar na consulta.</small></label>
+      <div class="split">
+        <label class="field"><span>Parentesco</span><select aria-label="Parentesco da pessoa"><option selected>Filho(a)</option><option>Cônjuge</option><option>Pai/Mãe</option><option>Irmão(ã)</option><option>Outro</option></select></label>
+        <label class="field"><span>Idade</span><input value="9 anos"></label>
+      </div>
+      <label class="field"><span>Observação para o profissional</span><textarea>Asma. Usa a bombinha antes do esporte.</textarea></label>
+      <div class="actions">
+        <button class="primary" type="button" data-go="familia" data-save="Salvando…" data-done="Pessoa cadastrada ✓">Salvar pessoa</button>
+      </div>` },
+    { id: "familiar", group: "Família", title: "Ficha do familiar", heading: "Pedro", back: "familia", tab: "familia", html: `
+      <p class="kicker">Tudo o que a profissional vê na consulta do Pedro. O responsável é você, Ana.</p>
+      <div class="item"><h3>Pedro Lima · filho de Ana</h3><p>9 anos · sem login próprio · responsável: Ana Lima</p></div>
+      <h2 class="sec">Consultas do Pedro</h2>
+      <div class="item doc-card tap" data-go="agendar" aria-label="Ver a consulta do Pedro">
+        <span class="avatar"><img src="https://randomuser.me/api/portraits/women/68.jpg" alt="Foto da Dra. Helena Costa"></span>
+        <div class="who">
+          <div class="between"><h3>Quinta, 9:00</h3><span class="price">R$ 180</span></div>
+          <p class="spec">Dra. Helena · nutrição · a realizar</p>
+        </div>
+      </div>
+      <div class="actions">
+        <button class="primary" type="button" data-go="agendar">Agendar consulta para Pedro</button>
+      </div>` },
     { id: "buscar", group: "Dia a dia", title: "Escolher profissional", heading: "Profissionais", tab: "buscar", html: `
       <p class="kicker">O preço fica sempre à vista, antes de escolher. Toque no profissional para escolher o horário.</p>
       <label class="field"><span>Nome</span><input placeholder="Buscar por nome" aria-label="Buscar por nome"></label>
@@ -165,8 +205,8 @@ RemYou.mount({
         </div>
       </div>` },
     { id: "agendar", group: "Dia a dia", title: "Agendar", heading: "Agendar", back: "buscar", tab: "buscar", html: `
-      <p class="kicker">Escolha se a consulta é sua ou de um dos seus animais. O preço continua à vista.</p>
-      <label class="field"><span>Para quem é a consulta</span><select aria-label="Para quem é a consulta"><option selected>Ana (você)</option><option>Mel · cachorra</option><option>Bidu · gato</option></select></label>
+      <p class="kicker">Escolha se a consulta é sua, de alguém da família ou de um dos seus animais. O preço continua à vista.</p>
+      <label class="field"><span>Para quem é a consulta</span><select aria-label="Para quem é a consulta"><option selected>Ana (você)</option><option>Pedro · filho</option><option>Dona Cida · mãe</option><option>Mel · cachorra</option><option>Bidu · gato</option></select></label>
       <div class="cal" data-sel="26" role="group" aria-label="Escolher o dia"></div>
       <label class="field"><span>Horário</span><select aria-label="Horário da consulta"><option>08:00</option><option>09:40</option><option disabled>10:00 — ocupado</option><option>13:20</option><option selected>16:30</option><option disabled>18:00 — ocupado</option></select></label>
       <div class="item doc-card">
