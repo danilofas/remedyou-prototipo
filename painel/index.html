@@ -74,10 +74,38 @@ RemYou.mount({
         <div class="item tap" data-go="pendencias" aria-label="Ver as pendências de aprovação"><h3>1 profissional aguardando</h3><p>Marina Alves · CRM-SP · comprovante enviado</p></div>
         <div class="item"><h3>1 consulta veterinária agendada</h3><p>Mel · cachorra de Ana Lima · amanhã, 10:00</p></div>
         <div class="item tap" data-go="suporte" aria-label="Responder o pedido de suporte"><h3>1 pedido de suporte</h3><p>Ana Lima não acha o horário da losartana</p></div>
+        <div class="item tap" data-go="gravacoes" aria-label="Ver gravações, logs e análise dos atendimentos"><h3>Gravações e logs de atendimentos</h3><p>Videochamadas gravadas, logs de andamento e análise dos registros</p></div>
         <div class="actions pair">
           <button class="primary" type="button" data-go="pendencias">Ver as pendências</button>
           <button class="secondary" type="button" data-go="suporte">Responder o suporte</button>
         </div>
+      </div>` },
+    { id: "gravacoes", group: "Painel", title: "Gravações e logs", html: `
+      <div class="deskhead"><strong>Gravações e logs</strong><span>Videochamadas, andamento e registros</span></div>
+      <div class="deskmain">
+        <p class="kicker">Cada atendimento por vídeo ou conversa gera gravação (quando ligada), log de andamento e registros. Os dados de exemplo mostram como a análise fica à vista.</p>
+        <div class="totals">
+          <div><strong>14</strong><span>Consultas hoje</span></div>
+          <div><strong>11</strong><span>Com gravação</span></div>
+          <div><strong>2</strong><span>Logs de falha de conexão</span></div>
+          <div><strong>0</strong><span>Relatos no Canal de Escuta</span></div>
+        </div>
+        <div class="tools">
+          <label class="field"><span>Buscar</span><input placeholder="Paciente, profissional ou protocolo" aria-label="Buscar gravação ou log"></label>
+          <button class="secondary inline" type="button" data-go="gravacoes" data-save="Gerando…" data-done="Excel exportado (exemplo) ✓">Exportar Excel</button>
+          <button class="secondary inline" type="button" data-go="gravacoes" data-save="Gerando…" data-done="PDF exportado (exemplo) ✓">Exportar PDF</button>
+        </div>
+        <div class="table-card">
+          <table class="grid">
+            <thead><tr><th>Consulta</th><th>Gravação</th><th>Andamento (log)</th></tr></thead>
+            <tbody>
+              <tr><td>Hoje · Ana Lima · Marina Alves</td><td>Gravada · 18 min · disponível</td><td>Iniciada 16:30 · concluída normalmente</td></tr>
+              <tr><td>Amanhã · Mel (animal) · Renata Mendes</td><td>Gravação agendada</td><td>Agendada · confirmação pendente do profissional</td></tr>
+              <tr><td>Ontem · Pedro Lima (família) · Helena Costa</td><td>Gravada · 12 min</td><td>1 falha de conexão às 09:04 · retomada</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="kicker">A análise dos registros orienta a estatística e a conferência da equipe. Relatos do Canal de Escuta e Proteção chegam aqui com protocolo.</p>
       </div>` },
     { id: "pendencias", group: "Painel", title: "Pendências", html: `
       <div class="deskhead"><strong>Aprovar</strong><span>Pendências de cadastro</span></div>
@@ -270,6 +298,7 @@ RemYou.mount({
           <button class="secondary inline" type="button" data-go="financeiro" data-save="Gerando…" data-done="Excel exportado (exemplo) ✓">Exportar Excel</button>
           <button class="secondary inline" type="button" data-go="financeiro" data-save="Gerando…" data-done="PDF exportado (exemplo) ✓">Exportar PDF</button>
         </div>
+        <div class="item tap" data-go="financeiro" data-save="Emitindo…" data-done="Recibo do repasse emitido e enviado ✓" aria-label="Emitir recibo do repasse"><h3>Recibos do repasse aos profissionais</h3><p>No dia do pagamento, o recibo/nota fiscal sai automaticamente para o profissional. Aqui dá para emitir manual e conferir o histórico.</p></div>
         <div class="table-card">
           <table class="grid">
             <thead><tr><th>Lançamento</th><th>Quando</th><th class="num">Valor</th></tr></thead>

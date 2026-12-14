@@ -39,17 +39,25 @@ RemYou.mount({
         <button class="primary" type="button" data-go="login">Voltar para entrar</button>
       </div>` },
     { id: "cadastro", group: "Entrada", title: "Criar cadastro", heading: "Criar cadastro", back: "login", tab: "perfil", html: `
-      <p class="kicker">O cadastro é da pessoa que vai ser atendida.</p>
+      <p class="kicker">O cadastro é da pessoa que vai ser atendida. Quem cuida de outras pessoas ou de animais escolhe o tipo de perfil aqui.</p>
       <label class="field"><span>Nome</span><input value="Ana Lima"></label>
       <label class="field"><span>E-mail</span><input type="email" value="ana@email.com"></label>
-      <label class="field"><span>Senha</span><input type="password" value="········"></label>
-      <label class="field"><span>Idioma do aplicativo</span><select><option>Português</option><option>Inglês</option><option>Espanhol</option></select></label>
+      <label class="field"><span>Senha</span><input type="password" value="········"><small class="hint">Pelo menos 8 caracteres, com letra maiúscula, número e símbolo.</small></label>
+      <label class="field"><span>Tipo de perfil</span><select aria-label="Tipo de perfil"><option selected>Individual — atendimento próprio</option><option>Gestão de dependentes — filhos, familiares, pessoas sob cuidados e animais</option><option>Institucional — casa de repouso, clínica, abrigo</option></select><small class="hint">O perfil institucional cadastra vários pacientes e papéis: representante legal, responsável autorizado, cuidador(a), responsável financeiro e institucional.</small></label>
+      <label class="field"><span>Idioma do aplicativo</span><select><option>Português</option><option>Inglês</option><option>Espanhol</option></select><small class="hint">Dá para trocar o idioma a qualquer momento no Perfil.</small></label>
+      <label class="check"><input type="checkbox" checked> Concordo com os termos de uso e com a política de privacidade.</label>
+      <label class="check"><input type="checkbox" checked> Autorizo o consentimento informado da telessaúde, conforme a LGPD.</label>
       <div class="actions">
         <button class="primary" type="button" data-go="inicio">Criar e ir para o início</button>
       </div>` },
     { id: "inicio", group: "Dia a dia", title: "Início", heading: "Olá, Ana", tab: "inicio", html: `
       <button class="searchbar" type="button" data-go="buscar" aria-label="Buscar no ReMedYou"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="m16 16 4 4"/></svg>Buscar profissional, remédio ou animal</button>
       <p class="summary">Próximo atendimento: <strong>hoje, 16:30</strong>, com Dra. Marina. Consulta clínica. <strong>R$ 220</strong>.</p>
+      <div class="actions pair">
+        <button class="primary" type="button" data-go="agora">Consultar agora</button>
+        <button class="secondary" type="button" data-go="buscar">Agendar consulta</button>
+      </div>
+      <p class="note">Atenção! A consulta imediata não substitui o atendimento de urgência ou emergência. Em caso de emergência, ligue 192 ou para os Bombeiros.</p>
       <div class="actions">
         <button class="secondary" type="button" data-go="plano">Plano da semana</button>
       </div>
@@ -207,6 +215,28 @@ RemYou.mount({
           <div class="meta"><span class="available">Atende hoje à tarde</span><span class="rating"><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.7-5.2 4.6 1.5 6.8L12 16.9 5.9 20.4l1.5-6.8L2.2 9l6.9-.7z"/></svg>4,8 (341)</span></div>
         </div>
       </div>` },
+    { id: "agora", group: "Dia a dia", title: "Consultar agora", heading: "Consultar agora", back: "inicio", tab: "inicio", html: `
+      <p class="note">Atenção! A consulta imediata não substitui o atendimento de urgência ou emergência. Em caso de emergência, ligue 192 ou para os Bombeiros.</p>
+      <p class="kicker">Profissionais disponíveis neste momento, na profissão escolhida, no idioma do aplicativo. Use os filtros para afinar a lista.</p>
+      <div class="split">
+        <label class="field"><span>Profissão</span><select aria-label="Profissão para a consulta imediata"><option selected>Clínica</option><option>Nutrição</option><option>Psicologia</option><option>Veterinária</option></select></label>
+        <label class="field"><span>Idioma</span><select aria-label="Idioma do profissional"><option selected>Português</option><option>Inglês</option><option>Espanhol</option></select></label>
+      </div>
+      <div class="item doc-card tap" data-go="pagamento" aria-label="Pedir consulta agora com a Dra. Marina Alves">
+        <span class="avatar"><img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Foto da Dra. Marina Alves"></span>
+        <div class="who">
+          <div class="between"><h3>Dra. Marina Alves</h3><span class="price pill">R$ 220</span></div>
+          <p class="spec">Clínica geral · CRM-SP · livre agora</p>
+        </div>
+      </div>
+      <div class="item doc-card tap" data-go="pagamento" aria-label="Pedir consulta agora com a Dra. Helena Costa">
+        <span class="avatar"><img src="https://randomuser.me/api/portraits/women/68.jpg" alt="Foto da Dra. Helena Costa"></span>
+        <div class="who">
+          <div class="between"><h3>Dra. Helena Costa</h3><span class="price pill">R$ 180</span></div>
+          <p class="spec">Nutrição · CRN-SP · livre em 15 minutos</p>
+        </div>
+      </div>
+      <p class="kicker">Ao pedir, o horário fica com reserva temporária até o profissional confirmar. Se não confirmar, a reserva cai e nada é cobrado.</p>` },
     { id: "agendar", group: "Dia a dia", title: "Agendar", heading: "Agendar", back: "buscar", tab: "buscar", html: `
       <p class="kicker">Escolha se a consulta é sua, de alguém da família ou de um dos seus animais. O preço continua à vista.</p>
       <label class="field"><span>Para quem é a consulta</span><select aria-label="Para quem é a consulta"><option selected>Ana (você)</option><option>Pedro · filho</option><option>Dona Cida · mãe</option><option>Mel · cachorra</option><option>Bidu · gato</option></select></label>
@@ -221,14 +251,16 @@ RemYou.mount({
         </div>
       </div>
       <label class="check"><input type="checkbox" checked> Aceito o atendimento a distância e autorizo o registro desta consulta.</label>
+      <p class="note">Ao escolher o horário, o profissional recebe um aviso imediato. A reserva do horário fica temporária até ele confirmar — e a confirmação chega a você com som e aviso na tela.</p>
       <div class="actions">
         <button class="primary" type="button" data-go="pagamento">Continuar para o pagamento</button>
       </div>` },
     { id: "pagamento", group: "Dia a dia", title: "Pagamento", heading: "Pagamento", back: "agendar", tab: "buscar", html: `
-      <p class="note">Exemplo visual. Nenhum cartão é cobrado aqui.</p>
-      <div class="item"><div class="between"><h3>Cartão final 4242</h3><span class="price">R$ 220</span></div><p>Visa · salvo no perfil</p></div>
+      <p class="note">Exemplo visual. Nenhum pagamento é cobrado aqui.</p>
+      <label class="field"><span>Forma de pagamento</span><select aria-label="Forma de pagamento"><option selected>Pix — aprovação na hora</option><option>Cartão salvo — final 4242</option></select></label>
+      <div class="item"><div class="between"><h3>Pix · ReMedYou</h3><span class="price">R$ 220</span></div><p>Chave Pix de exemplo: financeiro@remedyou.com. Depois do pagamento aprovado, a consulta fica liberada para iniciar.</p></div>
       <div class="actions">
-        <button class="primary" type="button" data-go="inicio" data-save="Agendando…" data-done="Consulta agendada ✓" data-confirm='{"t":"Confirmar a consulta?","d":"Hoje, 16:30 · Dra. Marina · R$ 220 no cartão final 4242.","ok":"Confirmar consulta","no":"Revisar"}'>Confirmar agendamento</button>
+        <button class="primary" type="button" data-go="inicio" data-save="Aguardando aprovação do pagamento…" data-done="Pagamento aprovado · consulta agendada ✓" data-confirm='{"t":"Confirmar a consulta?","d":"Hoje, 16:30 · Dra. Marina · R$ 220 no Pix.","ok":"Confirmar consulta","no":"Revisar"}'>Confirmar agendamento</button>
         <button class="quiet" type="button" data-go="cartao">Usar outro cartão</button>
       </div>` },
     { id: "atendimento", group: "Dia a dia", title: "Atendimento", heading: "Atendimento", back: "inicio", tab: "inicio", html: `
@@ -240,12 +272,37 @@ RemYou.mount({
         <div class="bubble them">Como está a pressão hoje? Pode ligar a câmera quando quiser.</div>
         <div class="bubble me">Está estável. Vou abrir o vídeo.</div>
       </div>
-      <div class="item"><h3>Anotação da profissional</h3><p>Manter a losartana no horário e medir a pressão amanhã.</p></div>
-      <h2 class="sec">Como foi</h2>
+      <p class="note">Esta videochamada pode ser gravada. A gravação, os logs e os registros do atendimento ficam guardados e podem ser revistos pela equipe.</p>
+      <h2 class="sec">No rodapé durante o atendimento</h2>
+      <div class="actions pair">
+        <button class="secondary" type="button" data-go="atendimento" data-save="Abrindo documentos…" data-done="Documentos abertos ✓">Documentos e prescrição</button>
+        <button class="secondary" type="button" data-go="atendimento" data-save="Anexando…" data-done="Arquivo enviado ✓">Enviar arquivo</button>
+      </div>
+      <div class="actions pair">
+        <button class="secondary" type="button" data-go="atendimento" data-save="Registrando…" data-done="De acordo registrado ✓">De acordo · sem ocorrência indesejada</button>
+        <button class="secondary" type="button" data-go="atendimento" data-save="Confirmando…" data-done="Recebimento confirmado ✓">Confirmo o recebimento dos documentos</button>
+      </div>
+      <div class="item tap" data-go="canal" aria-label="Abrir o Canal de Escuta e Proteção"><h3>Respeito, Segurança e Proteção</h3><p>Canal de Escuta e Proteção, com número de protocolo para acompanhar.</p></div>
+      <h2 class="sec">Avaliação do atendimento <span class="badge soft">facultativa</span></h2>
+      <p class="kicker">Pontualidade · Clareza das informações · Atenção e cordialidade · Facilidade do aplicativo · Qualidade da conexão.</p>
       <label class="field"><span>Sua nota</span><select aria-label="Avaliar a profissional"><option selected>5 · Excelente</option><option>4 · Muito boa</option><option>3 · Boa</option><option>2 · Ruim</option><option>1 · Péssima</option></select></label>
       <div class="actions">
         <button class="secondary" type="button" data-go="video">Abrir vídeo da consulta</button>
-        <button class="primary" type="button" data-go="historico">Enviar avaliação</button>
+        <button class="primary" type="button" data-go="finalizacao">Finalização do atendimento</button>
+      </div>` },
+    { id: "finalizacao", group: "Dia a dia", title: "Finalização", heading: "Finalização", back: "atendimento", tab: "inicio", html: `
+      <p class="kicker">Como a consulta terminou. Essa classificação orienta os procedimentos financeiros, administrativos, assistenciais e estatísticos da ReMedYou.</p>
+      <label class="field"><span>Encerramento</span><select aria-label="Como a consulta terminou"><option selected>Consulta concluída com atendimento realizado normalmente</option><option>Consulta interrompida por motivo técnico (falha de conexão)</option><option>Não comparecimento do paciente</option><option>Não comparecimento do profissional</option><option>Consulta cancelada antecipadamente</option><option>Consulta encerrada antecipadamente por interrupção voluntária</option><option>Consulta interrompida por conduta inadequada</option></select></label>
+      <div class="actions">
+        <button class="primary" type="button" data-go="historico" data-save="Encerrando…" data-done="Consulta encerrada ✓ · prescrição enviada ao e-mail cadastrado">Encerrar atendimento</button>
+      </div>` },
+    { id: "canal", group: "Dia a dia", title: "Canal de Escuta e Proteção", heading: "Canal de Escuta e Proteção", back: "atendimento", tab: "inicio", html: `
+      <p class="kicker">A ReMedYou valoriza o respeito, a dignidade e a segurança de todos os participantes do atendimento.</p>
+      <div class="item"><h3>Seu direito</h3><p>Caso você se sinta desconfortável, desrespeitado, constrangido ou identifique qualquer conduta inadequada, poderá interromper o atendimento a qualquer momento e utilizar este canal. Você recebe um número de protocolo para acompanhamento.</p></div>
+      <div class="item"><h3>Como o relato é tratado</h3><p>O relato pode ser feito durante ou após o atendimento e será tratado de forma reservada, por equipe autorizada. Não é preciso justificar na hora.</p></div>
+      <label class="field"><span>Relato (opcional)</span><textarea>Escreva aqui se quiser registrar o que aconteceu.</textarea></label>
+      <div class="actions">
+        <button class="primary" type="button" data-go="atendimento" data-save="Registrando…" data-done="Relato registrado · protocolo RM-2026-0143 ✓">Enviar relato</button>
       </div>` },
     { id: "video", group: "Dia a dia", title: "Vídeo", heading: "Vídeo", back: "atendimento", tab: "inicio", skeleton: true, html: `
       <div class="item camera"><h3>Câmera de exemplo</h3></div>
@@ -297,6 +354,7 @@ RemYou.mount({
       </div>` },
     { id: "plano", group: "Dia a dia", title: "Plano da semana", heading: "Seu plano", back: "inicio", tab: "inicio", html: `
       <p class="kicker">Combinado com a Dra. Marina na consulta. Você marca o que já fez.</p>
+      <p class="note">Sobre o que se trata: é o plano de cuidados da sua semana. Os itens vêm do atendimento com a profissional — cada recomendação registrada na consulta vira uma linha aqui, com a data de quando foi combinada.</p>
       <div class="plan-day">
         <h3>Segunda — coração</h3>
         <ul>
@@ -325,6 +383,7 @@ RemYou.mount({
     { id: "historico", group: "Dia a dia", title: "Histórico", heading: "Agenda", tab: "historico", html: `
       <div class="cal" data-dots="26" data-sel="26" role="group" aria-label="Dias com consulta"></div>
       <p class="kicker">Consultas de Ana Lima. Toque no card para abrir.</p>
+      <p class="note">De onde vêm os dados: de cada consulta confirmada aqui no aplicativo. O app avisa com som e aviso na tela 24 horas, 1 hora e 30 minutos antes de cada consulta, no horário de Brasília.</p>
       <div class="item doc-card tap" data-go="atendimento" aria-label="Abrir a consulta de hoje">
         <span class="avatar"><img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Foto da Dra. Marina Alves"></span>
         <div class="who">
@@ -344,7 +403,7 @@ RemYou.mount({
         <button class="quiet" type="button" data-go="historico" data-save="Cancelando…" data-done="Consulta cancelada (exemplo) ✓" data-confirm='{"t":"Cancelar a consulta de hoje?","d":"Hoje, 16:30 com a Dra. Marina. A vaga volta para a agenda.","ok":"Cancelar consulta","no":"Manter consulta"}'>Cancelar a consulta de hoje</button>
       </div>` },
     { id: "medicacoes", group: "Cuidado", title: "Remédios", heading: "Remédios", tab: "inicio", html: `
-      <p class="kicker">A lista que o profissional vê na hora da consulta.</p>
+      <p class="kicker">A lista que o profissional vê na consulta. Ela vem da prescrição que o profissional registra e envia ao final de cada consulta — por aqui e para o seu e-mail.</p>
       <div class="item tap" data-go="alertas" aria-label="Ver o calendário de horários"><h3>Losartana</h3><p>50 mg · manhã · uso contínuo</p></div>
       <div class="item tap" data-go="alertas" aria-label="Ver o calendário de horários"><h3>Vitamina D</h3><p>1 cápsula · após o almoço</p></div>
       <div class="actions">
@@ -366,7 +425,8 @@ RemYou.mount({
       </div>` },
     { id: "financeiro", group: "Conta", title: "Valores pagos", heading: "Valores pagos", back: "perfil", tab: "perfil", html: `
       <p class="summary">Neste mês: <strong>R$ 220</strong> pagos. Valores de exemplo.</p>
-      <div class="item"><div class="between"><h3>12 de outubro · Marina</h3><span class="price">R$ 220</span></div><p>Pago · cartão final 4242</p></div>
+      <p class="note">De onde vêm os dados: do pagamento de cada consulta confirmada. O recibo de cada pagamento fica guardado aqui e também é enviado para o seu e-mail.</p>
+      <div class="item"><div class="between"><h3>12 de outubro · Marina</h3><span class="price">R$ 220</span></div><p>Pago · Pix · recibo enviado ✓</p></div>
       <div class="actions">
         <button class="secondary" type="button" data-go="perfil">Voltar ao perfil</button>
       </div>` },

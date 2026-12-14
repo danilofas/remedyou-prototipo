@@ -49,6 +49,8 @@ RemYou.mount({
         <label class="field"><span>Conselho</span><input value="CRM"></label>
         <label class="field"><span>Inscrição</span><input value="54321"><small class="hint">Só o número. Se errar, dá para corrigir depois.</small></label>
       </div>
+      <label class="field"><span>Senha</span><input type="password" value="········"><small class="hint">Pelo menos 8 caracteres, com letra maiúscula, número e símbolo.</small></label>
+      <label class="field"><span>Onde você atende</span><select aria-label="Vínculo com clínica"><option selected>Por conta própria</option><option>Clínica Vida — o cadastro da clínica lista todos os profissionais que podem atender</option></select><small class="hint">Na clínica, o paciente pode escolher você ou outro profissional do mesmo cadastro.</small></label>
       <label class="field"><span>Idiomas de atendimento</span><select><option>Português</option><option>Português e inglês</option><option>Português e espanhol</option></select></label>
       <p class="file">Comprovante de regularidade.pdf</p>
       <div class="actions">
@@ -121,7 +123,12 @@ RemYou.mount({
         <div class="bubble me">Como está a pressão hoje?</div>
         <div class="bubble them">Está estável.</div>
       </div>
+      <p class="note">Esta videochamada pode ser gravada. A gravação e os logs do atendimento ficam registrados para a equipe.</p>
       <label class="field"><span>Anotação que fica nesta consulta</span><textarea>Manter a losartana e medir a pressão amanhã.</textarea></label>
+      <div class="actions pair">
+        <button class="secondary" type="button" data-go="atendimento" data-save="Enviando documentos…" data-done="Documentos enviados · aguardando confirmação de recebimento ✓">Enviar documentos e prescrição</button>
+        <button class="secondary" type="button" data-go="atendimento" data-save="Registrando…" data-done="De acordo registrado: sem ocorrência indesejada ✓">Pedir o "de acordo" do paciente</button>
+      </div>
       <div class="actions">
         <button class="secondary" type="button" data-go="chat">Abrir mensagens</button>
         <button class="secondary" type="button" data-go="medicacoes">Ver remédios em uso</button>
@@ -185,7 +192,8 @@ RemYou.mount({
       </div>` },
     { id: "concluir", group: "Atendimento", title: "Concluir", heading: "Concluir", back: "atendimento", tab: "abertos", html: `
       <label class="field"><span>Recomendação</span><textarea>Retorno em 7 dias para rever a pressão.</textarea></label>
-      <label class="field"><span>Ao concluir</span><select aria-label="O que fazer ao concluir"><option selected>Concluir agora</option><option>Agendar retorno</option></select></label>
+      <p class="kicker">Ao clicar em concluir, registre como a consulta terminou. Essa classificação orienta os procedimentos financeiros, administrativos, assistenciais e estatísticos.</p>
+      <label class="field"><span>Encerramento</span><select aria-label="Como a consulta terminou"><option selected>Consulta concluída com atendimento realizado normalmente</option><option>Consulta interrompida por motivo técnico (falha de conexão)</option><option>Não comparecimento do paciente</option><option>Não comparecimento do profissional</option><option>Consulta cancelada antecipadamente</option><option>Consulta encerrada antecipadamente por interrupção voluntária</option><option>Consulta interrompida por conduta inadequada</option></select></label>
       <p class="kicker">Avaliação do paciente, de 1 a 5.</p>
       <label class="field"><span>Nota</span><select aria-label="Avaliar o paciente"><option selected>5 · Excelente</option><option>4 · Muito boa</option><option>3 · Boa</option><option>2 · Ruim</option><option>1 · Péssima</option></select></label>
       <div class="actions">
