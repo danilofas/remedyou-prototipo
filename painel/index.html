@@ -19,7 +19,7 @@ RemYou.mount({
     { id: "pendencias", label: "Aprovar" },
     { id: "profissionais", label: "Profissionais" },
     { id: "pacientes", label: "Pacientes" },
-    { id: "especialidades", label: "Especialidades" },
+    { id: "especialidades", label: "Especialidades / Área de atuação" },
     { id: "tipos", label: "Tipos" },
     { id: "financeiro", label: "Financeiro" },
     { id: "suporte", label: "Suporte" },
@@ -240,18 +240,18 @@ RemYou.mount({
           <button class="secondary" type="button" data-go="pacientes">Voltar à lista</button>
         </div>
       </div>` },
-    { id: "especialidades", group: "Painel", title: "Especialidades", html: `
-      <div class="deskhead"><strong>Especialidades</strong><span>O que aparece no cadastro do profissional</span></div>
+    { id: "especialidades", group: "Painel", title: "Especialidades / Área de atuação", html: `
+      <div class="deskhead"><strong>Especialidades / Área de atuação</strong><span>O que aparece no cadastro do profissional</span></div>
       <div class="deskmain">
         <div class="tools">
-          <label class="field"><span>Buscar</span><input placeholder="Buscar especialidade" aria-label="Buscar especialidade"></label>
+          <label class="field"><span>Buscar</span><input placeholder="Buscar especialidade / área de atuação" aria-label="Buscar especialidade / área de atuação"></label>
           <button class="primary inline" type="button" data-go="nova-especialidade">Incluir</button>
           <button class="secondary inline" type="button" data-go="especialidades" data-save="Gerando…" data-done="Excel exportado (exemplo) ✓">Exportar Excel</button>
           <button class="secondary inline" type="button" data-go="especialidades" data-save="Gerando…" data-done="PDF exportado (exemplo) ✓">Exportar PDF</button>
         </div>
         <div class="table-card">
           <table class="grid">
-            <thead><tr><th>Especialidade</th><th>Visibilidade</th></tr></thead>
+            <thead><tr><th>Especialidade / Área de atuação</th><th>Visibilidade</th></tr></thead>
             <tbody>
               <tr><td>Clínica geral</td><td>Visível no aplicativo</td></tr>
               <tr><td>Nutrição</td><td>Visível no aplicativo</td></tr>
@@ -260,7 +260,7 @@ RemYou.mount({
             </tbody>
           </table>
         </div>
-        <p class="kicker">O botão Incluir abre o formulário da especialidade nova.</p>
+        <p class="kicker">O botão Incluir abre o formulário da especialidade / área de atuação nova.</p>
       </div>` },
     { id: "tipos", group: "Painel", title: "Tipos de profissional", html: `
       <div class="deskhead"><strong>Tipos</strong><span>O que o profissional escolhe ao se cadastrar</span></div>
@@ -364,7 +364,7 @@ RemYou.mount({
             <thead><tr><th>Grupo de permissões</th><th>Menus que o grupo libera</th></tr></thead>
             <tbody>
               <tr data-go="novo-grupo" aria-label="Abrir o grupo Coordenação"><td>Coordenação</td><td>Todos os menus</td></tr>
-              <tr data-go="novo-grupo" aria-label="Abrir o grupo Recepção"><td>Recepção</td><td>Início · Profissionais · Pacientes · Especialidades · Tipos</td></tr>
+              <tr data-go="novo-grupo" aria-label="Abrir o grupo Recepção"><td>Recepção</td><td>Início · Profissionais · Pacientes · Especialidades / Área de atuação · Tipos</td></tr>
               <tr data-go="novo-grupo" aria-label="Abrir o grupo Financeiro"><td>Financeiro</td><td>Início · Financeiro · Suporte</td></tr>
             </tbody>
           </table>
@@ -382,7 +382,7 @@ RemYou.mount({
           <label class="check"><input type="checkbox" checked> Aprovar</label>
           <label class="check"><input type="checkbox" checked> Profissionais</label>
           <label class="check"><input type="checkbox" checked> Pacientes</label>
-          <label class="check"><input type="checkbox" checked> Especialidades</label>
+          <label class="check"><input type="checkbox" checked> Especialidades / Área de atuação</label>
           <label class="check"><input type="checkbox" checked> Tipos</label>
           <label class="check"><input type="checkbox" checked> Financeiro</label>
           <label class="check"><input type="checkbox" checked> Suporte</label>
@@ -394,14 +394,14 @@ RemYou.mount({
           <button class="secondary" type="button" data-go="permissoes">Voltar à lista</button>
         </div>
       </div>` },
-    { id: "nova-especialidade", nav: "especialidades", group: "Painel", title: "Nova especialidade", html: `
-      <div class="deskhead"><strong>Nova especialidade</strong><span>Formulário de cadastro</span></div>
+    { id: "nova-especialidade", nav: "especialidades", group: "Painel", title: "Nova especialidade / área de atuação", html: `
+      <div class="deskhead"><strong>Nova especialidade / área de atuação</strong><span>Formulário de cadastro</span></div>
       <div class="deskmain">
         <p class="kicker">O nome aparece no cadastro do profissional e na busca de quem marca consulta.</p>
-        <label class="field" style="max-width:420px"><span>Nome da especialidade</span><input placeholder="Ex.: Fonoaudiologia"></label>
+        <label class="field" style="max-width:420px"><span>Nome da especialidade / área de atuação</span><input placeholder="Ex.: Fonoaudiologia"></label>
         <label class="field" style="max-width:420px"><span>Visibilidade</span><select><option selected>Visível no aplicativo</option><option>Oculta por enquanto</option></select></label>
         <div class="actions pair">
-          <button class="primary" type="button" data-go="especialidades" data-save="Guardando…" data-done="Especialidade guardada ✓">Guardar especialidade</button>
+          <button class="primary" type="button" data-go="especialidades" data-save="Guardando…" data-done="Especialidade / área de atuação guardada ✓">Guardar</button>
           <button class="secondary" type="button" data-go="especialidades">Voltar à lista</button>
         </div>
       </div>` },
